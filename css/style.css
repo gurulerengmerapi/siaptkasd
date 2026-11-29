@@ -1952,3 +1952,71 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
 .unduh-app-teks p { margin: 0; color: var(--text-muted); font-size: .9375rem; }
 .unduh-app-kartu .tombol { flex: none; }
 @media (max-width: 575px) { .unduh-app-kartu .tombol { width: 100%; justify-content: center; } }
+
+/* ============================================================
+   T10.2: ruang ujian di HP (lebar <= 639 px). Layar lebar (desktop dan tablet) tidak berubah:
+   semua aturan di bawah ini berada di dalam @media (max-width: 639px), kecuali penyembunyian elemen baru.
+   ============================================================ */
+.ujian-lainnya, .ujian-menu-hp, .no-pendek { display: none; }
+
+@media (max-width: 639px) {
+  /* 1. Kepala satu baris: nomor, sisa waktu, status simpan, daftar soal, menu */
+  .ujian-bar { flex-wrap: wrap; align-items: center; gap: .25rem .375rem; padding: .25rem var(--uj-sisi); min-height: 52px; }
+  .ujian-no { order: 1; flex: 1 1 auto; min-width: 0; font-size: 1.125rem; }
+  .no-panjang { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .no-pendek { display: inline; font-variant-numeric: tabular-nums; }
+  .no-pendek .dari-pendek { font-size: .9375rem; font-weight: 500; color: var(--text-muted); }
+  .ujian-pewaktu { order: 2; flex: none; min-height: 40px; padding: 0 .625rem; gap: .375rem; border-width: 1.5px; }
+  .ujian-pewaktu .angka { font-size: 1rem; }
+  .ujian-pewaktu .ikon { width: 18px; height: 18px; }
+  .ujian-status { order: 3; flex: none; }
+  .ujian-bar .ujian-daftar { order: 4; flex: none; width: 44px; min-width: 44px; min-height: 44px; padding: 0; }
+  .ujian-bar .ujian-daftar > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .ujian-bar .ujian-lainnya { order: 5; display: inline-flex; flex: none; width: 44px; min-width: 44px; min-height: 44px; padding: 0; }
+  .ujian-info, .ujian-zoom, .ujian-penuh { display: none; }
+
+  /* 2. Status simpan: cukup ikon; teks hanya tampil bila ada masalah (tidak ada koneksi / gagal) */
+  .ujian-status .status-simpan { gap: 0; }
+  .ujian-status .status-simpan .ikon { width: 22px; height: 22px; }
+  .ujian-status .status-simpan > span:last-child { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .ujian-status:has(.offline, .galat) { order: 9; flex: 1 1 100%; }
+  .ujian-status:has(.offline, .galat) .status-simpan { gap: .5rem; align-items: flex-start; }
+  .ujian-status:has(.offline, .galat) .status-simpan > span:last-child { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; font-size: .8125rem; }
+
+  /* Menu "⋯": ukuran huruf, Informasi Soal, layar penuh */
+  .ujian-menu-hp:not([hidden]) { display: grid; }
+  .ujian-menu-hp {
+    position: absolute; top: calc(100% + 4px); left: var(--uj-sisi); right: var(--uj-sisi); z-index: 110; gap: .5rem; padding: .75rem;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); box-shadow: 0 14px 30px -10px rgba(15, 23, 42, .45);
+  }
+  .ujian-menu-hp .menu-baris { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .ujian-menu-hp .menu-label { font-weight: 600; font-size: .9375rem; }
+  .ujian-zoom-hp { display: inline-flex; align-items: center; gap: .125rem; }
+  .ujian-menu-hp .menu-butir { width: 100%; justify-content: flex-start; }
+
+  /* 3. Bilah bawah ramping; "Sebelumnya" netral (merah berarti bahaya) */
+  .ujian-kaki-dalam { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .375rem; padding: .25rem var(--uj-sisi); }
+  .ujian-kaki-dalam .tombol { min-height: 44px; padding: 0 .625rem; font-size: .9375rem; }
+  .ujian-kaki-dalam .tombol-ragu { padding: 0 .75rem; font-size: .875rem; }
+  .ujian-kaki-dalam .kotak-ragu { width: 20px; height: 20px; }
+  .ujian-kaki-dalam [data-aksi="uj-sebelum"] { background: var(--surface); color: var(--text); border: 2px solid var(--input-border); padding: 0 .375rem; font-size: .875rem; gap: .25rem; }
+  .ujian-kaki-dalam [data-aksi="uj-sebelum"]:hover { background: var(--surface-2); }
+
+  /* 4. Satu gulir saja: kotak bacaan tidak punya gulir sendiri; ruang soal dirapatkan */
+  .ujian-merek { min-height: 44px; padding-block: .25rem; }
+  .ujian-merek .merek .logo { width: 30px; height: 30px; }
+  .soal-ujian { padding-top: .5rem; padding-bottom: 1rem; }
+  .soal-isi { gap: .75rem; }
+  .panel-bacaan { max-height: none; overflow: visible; }
+  .panel-bacaan .stimulus { padding: .75rem .875rem; }
+
+  /* 5. Gambar soal dibatasi tingginya (ketuk untuk memperbesar, sudah ada sebelumnya) */
+  #uj-isi .ky-gambar { max-height: min(38dvh, 320px); }
+  #uj-isi .opsi-ujian .ky-gambar { max-height: 220px; }
+  #uj-isi .ky-gambar-bungkus[role="button"]:not(.ky-sebaris) { position: relative; display: block; width: fit-content; max-width: 100%; }
+  #uj-isi .ky-gambar-bungkus[role="button"]:not(.ky-sebaris)::after {
+    content: "Perbesar"; position: absolute; right: .5rem; bottom: .5rem; padding: .125rem .5rem; border-radius: 999px;
+    background: rgba(15, 23, 42, .72); color: #FFFFFF; font-size: .75rem; font-weight: 700; line-height: 1.4; pointer-events: none;
+  }
+  #uj-isi .opsi-ujian .ky-gambar-bungkus::after { display: none; }
+}

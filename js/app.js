@@ -2746,6 +2746,10 @@ function lpPerbaruiTombol() {
   b.setAttribute('aria-label', aktif ? 'Keluar dari layar penuh' : 'Layar penuh');
   b.setAttribute('title', aktif ? 'Keluar dari layar penuh' : 'Layar penuh');
   pasang(b, h`${ikon(aktif ? 'minimize' : 'maximize')}<span class="teks-penuh">${aktif ? 'Keluar layar penuh' : 'Layar penuh'}</span>`);
+  semua('.ujian-penuh-hp').forEach(function (x) {
+    x.setAttribute('data-aktif', aktif ? 'true' : 'false');
+    pasang(x, h`${ikon(aktif ? 'minimize' : 'maximize')}<span class="teks-penuh">${aktif ? 'Keluar layar penuh' : 'Layar penuh'}</span>`);
+  });
 }
 
 function lpMasukFokus(pesan) {
@@ -3122,6 +3126,14 @@ function kerangkaUjian(ref) {
             <div class="ujian-pewaktu" id="uj-pewaktu" role="timer" aria-label="Sisa waktu">${ikon('clock')}<span class="label-waktu">Sisa Waktu :</span><span id="uj-waktu" class="angka">--:--:--</span></div>
             <button type="button" class="tombol tombol-pil ujian-daftar" data-aksi="uj-daftar" aria-haspopup="dialog">${ikon('grid')}<span>Daftar Soal</span></button>
             <button type="button" class="tombol tombol-garis tombol-pil ujian-penuh" id="uj-penuh" data-aksi="uj-penuh" data-aktif="false" aria-label="Layar penuh" title="Layar penuh">${ikon('maximize')}<span class="teks-penuh">Layar penuh</span></button>
+            <button type="button" class="tombol tombol-garis tombol-pil ujian-lainnya" data-aksi="uj-menu" aria-haspopup="true" aria-expanded="false" aria-controls="uj-menu-hp" aria-label="Menu lain" data-uji="uj-menu">${ikon('more')}</button>
+          </div>
+          <div class="ujian-menu-hp" id="uj-menu-hp" role="group" aria-label="Pengaturan lain" data-uji="uj-menu-hp" hidden>
+            <div class="menu-baris"><span class="menu-label">Ukuran huruf soal</span><div class="ujian-zoom-hp" role="group" aria-label="Ukuran font soal">${SKALA_UJIAN.map(function (n) {
+              return h`<button type="button" class="tombol-zoom zoom-${n}" data-aksi="uj-zoom" data-skala="${n}" aria-label="Huruf ${NAMA_SKALA_UJIAN[n]}" aria-pressed="${ref.skala === n ? 'true' : 'false'}">A</button>`;
+            })}</div></div>
+            <button type="button" class="tombol tombol-garis tombol-pil menu-butir" data-aksi="uj-info" aria-haspopup="dialog">${ikon('info')}<span>Informasi Soal</span></button>
+            <button type="button" class="tombol tombol-garis tombol-pil menu-butir ujian-penuh-hp" data-aksi="uj-penuh" data-aktif="false">${ikon('maximize')}<span class="teks-penuh">Layar penuh</span></button>
           </div>
         </section>
         <div id="uj-banner"></div>
@@ -3150,6 +3162,30 @@ AKSI['uj-zoom'] = function (b) {
   terapkanSkala();
   umumkan('Ukuran huruf soal ' + NAMA_SKALA_UJIAN[n] + '.');
 };
+/** T10.2: menu "⋯" di kepala ujian pada HP (ukuran huruf, Informasi Soal, layar penuh). Di layar lebar tombolnya tersembunyi lewat CSS. */
+function ujMenuTutup(fokus) {
+  const p = el('#uj-menu-hp'), t = el('.ujian-lainnya');
+  if (p) p.hidden = true;
+  if (t) { t.setAttribute('aria-expanded', 'false'); if (fokus) { try { t.focus(); } catch (e) {   } } }
+}
+AKSI['uj-menu'] = function () {
+  const p = el('#uj-menu-hp'), t = el('.ujian-lainnya');
+  if (!p || !t || !UJ) return;
+  if (p.hidden) { p.hidden = false; t.setAttribute('aria-expanded', 'true'); } else ujMenuTutup(false);
+};
+document.addEventListener('click', function (e) {
+  const p = el('#uj-menu-hp');
+  if (!p || p.hidden) return;
+  const n = e.target && e.target.closest ? e.target : null;
+  if (n && n.closest('.ujian-lainnya')) return;
+  if (n && n.closest('#uj-menu-hp')) { if (n.closest('button[data-aksi]:not(.tombol-zoom)')) ujMenuTutup(false); return; }
+  ujMenuTutup(false);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const p = el('#uj-menu-hp');
+  if (p && !p.hidden) { e.preventDefault(); ujMenuTutup(true); }
+});
 AKSI['uj-lompat'] = function () { const i = el('#uj-isi'); if (i) i.focus(); };
 
 function bersihUjian() {
@@ -3310,7 +3346,7 @@ function gambarSoal() {
 function gambarBar() {
   const w = el('#uj-no');
   if (!w || !UJ) return;
-  pasang(w, h`Soal nomor <span id="uj-no-n">${soalAktif().no}</span> <span class="dari">dari ${UJ.soal.length}</span>`);
+  pasang(w, h`<span class="no-panjang">Soal nomor <span id="uj-no-n">${soalAktif().no}</span> <span class="dari">dari ${UJ.soal.length}</span></span><span class="no-pendek" aria-hidden="true">${soalAktif().no}<span class="dari-pendek">/${UJ.soal.length}</span></span>`);
 }
 
 function statusNav(s, i) {
