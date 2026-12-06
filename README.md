@@ -1,6 +1,6 @@
 # Siap TKA SD — frontend (GitHub Pages)
 
-Versi aplikasi: 1.18.2-t10.2
+Versi aplikasi: 1.18.3-t10.3
 
 Berkas-berkas ini adalah **frontend statis** Siap TKA SD. Backend-nya (Google Apps Script) dikirim terpisah dan **tidak** ada di repository ini.
 
@@ -13,6 +13,7 @@ Berkas-berkas ini adalah **frontend statis** Siap TKA SD. Backend-nya (Google Ap
 | `js/app.js` | Logika aplikasi |
 | `js/config.js` | **Satu-satunya berkas yang perlu Anda ubah**: isi `GAS_URL` dengan alamat web app Apps Script (berakhiran `/exec`) |
 | `favicon.svg` | Ikon tab |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Agar situs bisa dipasang sebagai aplikasi lewat Chrome (tombol "Pasang aplikasi" di Beranda). Tidak perlu diubah |
 | `.nojekyll` | Memberi tahu GitHub Pages agar berkas disajikan apa adanya |
 | `PANDUAN-INSTALASI.md` | Panduan langkah demi langkah memasang di GitHub Pages |
 

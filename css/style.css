@@ -1944,7 +1944,7 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
 .hasil-target.tercapai { background: var(--success-bg); color: var(--success-text); border-color: color-mix(in srgb, var(--success-text) 25%, transparent); }
 .hasil-target.tercapai .ikon { color: var(--success-text); }
 
-/* T10.1: bagian "Pasang aplikasi Android" di Beranda publik */
+/* T10.1/T10.3: bagian "Pasang aplikasi" di Beranda publik (hanya ponsel dan tablet; tidak tampil di layar lebar) */
 .unduh-app { padding: 1rem 0; }
 .unduh-app-kartu { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: var(--r-lg, 16px); background: var(--surface); border: 1px solid var(--border); }
 .unduh-app-teks { flex: 1 1 18rem; min-width: 0; }
@@ -1952,6 +1952,8 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
 .unduh-app-teks p { margin: 0; color: var(--text-muted); font-size: .9375rem; }
 .unduh-app-kartu .tombol { flex: none; }
 @media (max-width: 575px) { .unduh-app-kartu .tombol { width: 100%; justify-content: center; } }
+.unduh-app-teks .unduh-app-petunjuk { margin-top: .5rem; color: var(--text); font-weight: 500; }
+@media (min-width: 1024px) { .unduh-app { display: none; } }
 
 /* ============================================================
    T10.2: ruang ujian di HP (lebar <= 639 px). Layar lebar (desktop dan tablet) tidak berubah:

@@ -1882,22 +1882,76 @@ function ruangBanner() {
   return h`<div class="banner banner-ruang" aria-hidden="true"><div class="banner-gambar kerangka"></div></div>`;
 }
 
-/** T10.1: alamat unduhan aplikasi Android (APK) dari js/config.js (APK_URL). Hanya https atau nama berkas .apk di situs ini; selain itu dianggap kosong. */
-function urlApk() {
-  const c = window.SIAP_CONFIG, u = c && typeof c.APK_URL === 'string' ? c.APK_URL.replace(/^\s+|\s+$/g, '') : '';
-  if (!u) return '';
-  if (/^https:\/\/[^\s"'<>]+$/i.test(u)) return u;
-  if (/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.apk$/i.test(u) && u.indexOf('..') < 0) return u;
-  return '';
+/** T10.3: "Pasang aplikasi" lewat Chrome (PWA). Chrome membuat aplikasinya sendiri dari situs ini; tidak ada berkas APK. */
+let tundaPasang = null;      // peristiwa beforeinstallprompt yang ditahan sampai tombol diketuk
+let pasangTerpasang = false; // sudah dipasang pada sesi ini
+function sedangSebagaiAplikasi() {
+  try {
+    if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+  } catch (e) {   }
+  return !!(navigator && navigator.standalone);
+}
+function jenisPeramban() {
+  const ua = (navigator && navigator.userAgent) || '';
+  if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua)) return 'dalam-aplikasi';
+  if (/Android/.test(ua) && /Chrome\//.test(ua) && !/EdgA|OPR\/|SamsungBrowser/.test(ua)) return 'chrome-android';
+  if (/Android/.test(ua)) return 'android-lain';
+  return 'lain';
+}
+function petunjukPasang() {
+  switch (jenisPeramban()) {
+    case 'ios': return 'Di iPhone atau iPad: buka situs ini di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama".';
+    case 'dalam-aplikasi': return 'Halaman ini dibuka di dalam aplikasi lain. Salin alamat situs ini, buka di Chrome, lalu pasang dari sana.';
+    case 'chrome-android': return 'Ketuk menu titik tiga di pojok Chrome, lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".';
+    case 'android-lain': return 'Buka situs ini di Chrome, ketuk menu titik tiga, lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".';
+    default: return 'Buka situs ini di Chrome pada ponsel Android, ketuk menu titik tiga, lalu pilih "Instal aplikasi". Di iPhone, gunakan Safari: Bagikan, lalu "Tambahkan ke Layar Utama".';
+  }
+}
+function isiPasangApp() {
+  return h`<span class="ikon-bulat">${ikon('download')}</span>
+    <div class="unduh-app-teks"><h2 id="h-unduh-app">Pasang aplikasi di ponsel</h2><p>Buka Siap TKA SD langsung dari layar utama, tanpa mengetik alamat situs. Aplikasinya selalu memuat versi terbaru.</p>
+    <p class="unduh-app-petunjuk" id="pasang-petunjuk" data-uji="pasang-petunjuk" role="status" hidden></p></div>
+    <button type="button" class="tombol" data-aksi="pasang-app" aria-describedby="pasang-petunjuk" data-uji="unduh-app-tombol">${ikon('download')}<span>Pasang aplikasi</span></button>`;
 }
 function htmlUnduhApp() {
-  const u = urlApk();
-  if (!u) return '';
-  return h`<section class="bagian unduh-app" id="unduh-app" aria-labelledby="h-unduh-app" data-uji="unduh-app"><div class="unduh-app-kartu">
-    <span class="ikon-bulat">${ikon('download')}</span>
-    <div class="unduh-app-teks"><h2 id="h-unduh-app">Pasang aplikasi Android</h2><p>Buka Siap TKA SD langsung dari layar utama ponsel. Setelah berkas APK terunduh, buka berkas itu dan izinkan pemasangan dari sumber ini bila diminta.</p></div>
-    <a class="tombol" href="${u}" rel="noopener noreferrer" data-uji="unduh-app-tombol">${ikon('download')}<span>Unduh aplikasi (APK)</span></a>
-  </div></section>`;
+  if (pasangTerpasang || sedangSebagaiAplikasi()) return '';
+  return h`<section class="bagian unduh-app" id="unduh-app" aria-labelledby="h-unduh-app" data-uji="unduh-app"><div class="unduh-app-kartu">${isiPasangApp()}</div></section>`;
+}
+function perbaruiPasangApp() {
+  const bag = document.getElementById('unduh-app');
+  if (bag && (pasangTerpasang || sedangSebagaiAplikasi()) && bag.parentNode) bag.parentNode.removeChild(bag);
+}
+window.addEventListener('beforeinstallprompt', function (e) {
+  try { e.preventDefault(); } catch (x) {   }
+  tundaPasang = e;
+});
+window.addEventListener('appinstalled', function () {
+  tundaPasang = null; pasangTerpasang = true;
+  perbaruiPasangApp();
+  try { toast('Aplikasi terpasang. Cari ikon Siap TKA SD di layar utama.', 'sukses'); } catch (x) {   }
+});
+AKSI['pasang-app'] = function (tombol) {
+  const pet = document.getElementById('pasang-petunjuk');
+  if (tundaPasang && typeof tundaPasang.prompt === 'function') {
+    const ev = tundaPasang;
+    tundaPasang = null;
+    if (pet) pet.hidden = true;
+    try {
+      const hasil = ev.prompt();
+      if (hasil && typeof hasil.then === 'function') hasil.catch(function () {   });
+    } catch (x) {   }
+    return;
+  }
+  if (pet) { pet.textContent = petunjukPasang(); pet.hidden = false; }
+};
+/** Pendaftaran service worker minimal (tidak menyimpan apa pun) agar Chrome mau memasang situs sebagai aplikasi. */
+function daftarkanPekerja() {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    navigator.serviceWorker.register('sw.js').catch(function () {   });
+  } catch (e) {   }
 }
 
 function renderBeranda(p, c) {
@@ -13403,5 +13457,6 @@ function mulai() {
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mulai); else mulai();
+if (document.readyState === 'complete') daftarkanPekerja(); else window.addEventListener('load', daftarkanPekerja);
 
 })();
