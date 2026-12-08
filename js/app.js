@@ -3342,9 +3342,28 @@ function gambarSemua() {
   gambarSoal(); gambarBar(); gambarKaki(); setStatus(); tik();
 }
 
+/** T11.0: label pilihan soal Benar–Salah. Jawaban di sistem tetap B (pilihan pertama, kiri) dan S (pilihan kedua, kanan); hanya tulisannya yang berganti. */
+const LABEL_BS_PRESET = [['Benar', 'Salah'], ['Sesuai', 'Tidak sesuai'], ['Setuju', 'Tidak setuju'], ['Sebelum', 'Sesudah'], ['Ya', 'Tidak'], ['Fakta', 'Opini']];
+const LABEL_BS_MAKS = 24;
+function labelBs(x) { return Array.isArray(x) && x.length === 2 && typeof x[0] === 'string' && typeof x[1] === 'string' && x[0] && x[1] ? [x[0], x[1]] : ['Benar', 'Salah']; }
+function labelBsBawaan(lab) { return lab[0] === 'Benar' && lab[1] === 'Salah'; }
+function labelBsIndeks(lab) {
+  for (let i = 0; i < LABEL_BS_PRESET.length; i++) if (LABEL_BS_PRESET[i][0] === lab[0] && LABEL_BS_PRESET[i][1] === lab[1]) return i;
+  return -1;
+}
+/** Pesan masalah untuk pasangan label ketikan sendiri; '' bila sah. */
+function labelBsMasalah(a, b) {
+  a = String(a || '').trim(); b = String(b || '').trim();
+  if (!a || !b) return 'Isi kedua pilihan jawaban.';
+  if (a.length > LABEL_BS_MAKS || b.length > LABEL_BS_MAKS) return 'Setiap pilihan jawaban maksimal ' + LABEL_BS_MAKS + ' karakter.';
+  if (a.indexOf('|') >= 0 || b.indexOf('|') >= 0) return 'Pilihan jawaban tidak boleh memuat tanda |.';
+  if (a.toLowerCase() === b.toLowerCase()) return 'Kedua pilihan jawaban tidak boleh sama.';
+  return '';
+}
+
 function htmlPetunjuk(s) {
   if (s.jenis === 'MCMA') return h`<p class="petunjuk-soal" data-uji="petunjuk">Klik pada setiap jawaban benar! Jawaban benar lebih dari satu</p>`;
-  if (s.jenis === 'BS') return h`<p class="petunjuk-soal" data-uji="petunjuk">Klik pilihan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan!</p>`;
+  if (s.jenis === 'BS') { const lab = labelBs(s.label); return h`<p class="petunjuk-soal" data-uji="petunjuk">Klik pilihan <strong>${lab[0]}</strong> atau <strong>${lab[1]}</strong> untuk setiap pernyataan!</p>`; }
   return '';
 }
 
@@ -3363,15 +3382,16 @@ function htmlJawaban(s, e) {
       return h`<label class="opsi-ujian opsi-centang"><input type="checkbox" name="${nama}" value="B" data-pos="${i}" data-masuk="uj-jawab"${centang ? mentah(' checked') : ''}><span class="penanda penanda-kotak" aria-hidden="true">${ikon('check')}</span><span class="teks ky">${kayaHtml(teks)}</span></label>`;
     })}</div>`;
   }
-  return h`<div class="bungkus-bs"><table class="tabel-bs">
-    <caption class="sr-only">Tentukan Benar atau Salah untuk setiap pernyataan</caption>
-    <thead><tr><th scope="col">Pernyataan</th><th scope="col" class="kolom-pilih">Benar</th><th scope="col" class="kolom-pilih">Salah</th></tr></thead>
+  const lab = labelBs(s.label);
+  return h`<div class="bungkus-bs"><table class="tabel-bs${labelBsBawaan(lab) ? '' : ' tabel-bs-label'}">
+    <caption class="sr-only">Tentukan ${lab[0]} atau ${lab[1]} untuk setiap pernyataan</caption>
+    <thead><tr><th scope="col">Pernyataan</th><th scope="col" class="kolom-pilih">${lab[0]}</th><th scope="col" class="kolom-pilih">${lab[1]}</th></tr></thead>
     <tbody>${s.opsi.map(function (teks, i) {
       const cur = j && j[i] ? j[i] : null;
       const idT = 'bs-' + i;
       return h`<tr class="pernyataan"><th scope="row" id="${idT}" class="teks-pernyataan"><span class="ky">${kayaHtml(teks)}</span></th>
-        <td class="sel-pilih"><label class="radio-sel"><input type="radio" name="${nama}-${i}" value="B" data-pos="${i}" data-masuk="uj-jawab" aria-labelledby="${idT} ${idT}-b"${cur === 'B' ? mentah(' checked') : ''}><span class="penanda" aria-hidden="true"></span><span class="sr-only" id="${idT}-b">Benar</span></label></td>
-        <td class="sel-pilih"><label class="radio-sel"><input type="radio" name="${nama}-${i}" value="S" data-pos="${i}" data-masuk="uj-jawab" aria-labelledby="${idT} ${idT}-s"${cur === 'S' ? mentah(' checked') : ''}><span class="penanda" aria-hidden="true"></span><span class="sr-only" id="${idT}-s">Salah</span></label></td></tr>`;
+        <td class="sel-pilih"><label class="radio-sel"><input type="radio" name="${nama}-${i}" value="B" data-pos="${i}" data-masuk="uj-jawab" aria-labelledby="${idT} ${idT}-b"${cur === 'B' ? mentah(' checked') : ''}><span class="penanda" aria-hidden="true"></span><span class="sr-only" id="${idT}-b">${lab[0]}</span></label></td>
+        <td class="sel-pilih"><label class="radio-sel"><input type="radio" name="${nama}-${i}" value="S" data-pos="${i}" data-masuk="uj-jawab" aria-labelledby="${idT} ${idT}-s"${cur === 'S' ? mentah(' checked') : ''}><span class="penanda" aria-hidden="true"></span><span class="sr-only" id="${idT}-s">${lab[1]}</span></label></td></tr>`;
     })}</tbody></table></div>`;
 }
 
@@ -3452,7 +3472,7 @@ AKSI['uj-info'] = function () {
         <li>Waktu dihitung oleh server dan terus berjalan. Jawaban tersimpan otomatis.</li>
         <li><strong>Pilihan ganda:</strong> pilih satu jawaban yang paling tepat.</li>
         <li><strong>Pilihan ganda kompleks:</strong> klik setiap jawaban yang benar. Jawaban benar lebih dari satu.</li>
-        <li><strong>Benar–Salah:</strong> pilih Benar atau Salah untuk setiap pernyataan.</li>
+        <li><strong>Benar–Salah:</strong> pilih salah satu dari dua pilihan di tabel (biasanya Benar atau Salah) untuk setiap pernyataan.</li>
         <li>Tandai <strong>Ragu-ragu</strong> bila ingin memeriksa soal itu lagi. Buka <strong>Daftar Soal</strong> untuk pindah ke nomor mana pun.</li>
         <li>Setelah selesai, kumpulkan jawaban dari soal terakhir atau dari Daftar Soal.</li>
       </ul>
@@ -3718,7 +3738,7 @@ const LABEL_STATUS_BUTIR = { benar: 'Benar', sebagian: 'Sebagian benar', salah: 
 const IKON_STATUS_BUTIR = { benar: 'check-circle', sebagian: 'alert-triangle', salah: 'x', kosong: 'circle' };
 const KELAS_STATUS_BUTIR = { benar: 'lencana-sukses', sebagian: 'lencana-peringatan', salah: 'lencana-bahaya', kosong: '' };
 
-function teksBS(x) { return x === 'B' ? 'Benar' : (x === 'S' ? 'Salah' : 'Tidak dijawab'); }
+function teksBS(x, lab) { const l = labelBs(lab); return x === 'B' ? l[0] : (x === 'S' ? l[1] : 'Tidak dijawab'); }
 function htmlCatatanButir(b) {
   if (b.bentukBerubah) return h`<p class="bantu catatan-butir" data-uji="catatan-bentuk">${ikon('info', 'ikon-sm')}<span>Jenis soal ini diubah setelah dikerjakan, jadi pilihan dan jawaban tidak bisa ditampilkan lagi. Nilai tetap sesuai hasil saat dikerjakan.</span></p>`;
   if (b.diubah) return h`<p class="bantu catatan-butir" data-uji="catatan-diubah">${ikon('info', 'ikon-sm')}<span>Soal ini diubah setelah dikerjakan. Isi dan kunci yang tampil adalah versi terbaru; nilai tetap sesuai hasil saat dikerjakan kecuali sudah dihitung ulang.</span></p>`;
@@ -3747,7 +3767,7 @@ function htmlButir(b, untukStaf) {
         const cocok = ja === kc;
         const kosongJ = ja !== 'B' && ja !== 'S';
         return h`<li class="${cocok ? 'kunci' : (kosongJ ? 'tanpa' : 'salah')}"><span class="huruf angka" aria-hidden="true">${i + 1}</span><span class="teks ky">${kayaHtml(teks)}</span>
-          <span class="lencana ${cocok ? 'lencana-sukses' : (kosongJ ? '' : 'lencana-bahaya')}">${kosongJ ? '' : ikon(cocok ? 'check' : 'x', 'ikon-sm')} Anda: ${teksBS(ja)}</span><span class="lencana">Kunci: ${teksBS(kc)}</span></li>`;
+          <span class="lencana ${cocok ? 'lencana-sukses' : (kosongJ ? '' : 'lencana-bahaya')}">${kosongJ ? '' : ikon(cocok ? 'check' : 'x', 'ikon-sm')} Anda: ${teksBS(ja, b.label)}</span><span class="lencana">Kunci: ${teksBS(kc, b.label)}</span></li>`;
       })}</ul>`}
     ${b.pembahasan ? h`<div class="pembahasan-butir" data-uji="pembahasan-butir"><p class="pembahasan-judul">${ikon('book-open', 'ikon-sm')} Pembahasan</p><p class="pembahasan-isi">${b.pembahasan}</p></div>` : ''}
   </li>`;
@@ -7463,7 +7483,8 @@ function lencanaStatus(s) {
 function kunciTeks(s) {
   if (!s.kunci) return 'belum dipilih';
   if (s.jenis === 'PG') return s.kunci;
-  return String(s.kunci || '').split(',').map(function (x) { return x === 'B' ? 'Benar' : 'Salah'; }).join(' · ');
+  const lab = labelBs(s.jenis === 'BS' ? s.labelBs : null);
+  return String(s.kunci || '').split(',').map(function (x) { return x === 'B' ? lab[0] : lab[1]; }).join(' · ');
 }
 
 function renderPaket(p, c) {
@@ -7752,7 +7773,8 @@ AKSI['opsi-gambar'] = function (b) {
   const ed = document.getElementById(b.getAttribute('data-untuk'));
   if (ed) pyJalankan(ed, 'gambar');
 };
-function htmlOpsiSoal(jenis, opsi, kunci) {
+function htmlOpsiSoal(jenis, opsi, kunci, label) {
+  const lab = labelBs(jenis === 'BS' ? label : null);
   const hurufKunci = jenis === 'PG' ? String(kunci || '') : '';
   const bs = jenis === 'PG' ? [] : String(kunci || '').split(',');
   if (jenis === 'PG') {
@@ -7762,27 +7784,80 @@ function htmlOpsiSoal(jenis, opsi, kunci) {
         <label class="kunci-pg">${ikon('check')}<input type="radio" name="kunci_pg" value="${hr}" data-masuk="soal-kunci"${hurufKunci === hr ? mentah(' checked') : ''}><span>Kunci</span></label></div>`;
     })}</div>`;
   }
-  return h`<div class="opsi-soal" role="group" aria-label="Pernyataan">${[0, 1, 2].map(function (i) {
+  return h`${jenis === 'BS' ? htmlPilihLabelBs(lab) : ''}<div class="opsi-soal" role="group" aria-label="Pernyataan">${[0, 1, 2].map(function (i) {
     return h`<div class="opsi-baris"><span class="huruf" aria-hidden="true">${i + 1}</span>
       <div class="isian"><label class="sr-only" id="so-${i}-l" for="so-${i}">Isi pernyataan ${i + 1}</label>${htmlIsianKaya({ nama: 'opsi' + i, id: 'so-' + i, labelId: 'so-' + i + '-l', nilai: opsi[i] || '', pendek: true, placeholder: 'Isi pernyataan ' + (i + 1) })}${tombolGambarOpsi(i, 'pernyataan ' + (i + 1))}</div>
       <div class="segmen" role="radiogroup" aria-label="Kunci pernyataan ${i + 1}">
-        <label>${ikon('check')}<input type="radio" name="k${i}" value="B" data-masuk="soal-kunci"${bs[i] === 'B' ? mentah(' checked') : ''}> Benar</label>
-        <label>${ikon('check')}<input type="radio" name="k${i}" value="S" data-masuk="soal-kunci"${bs[i] === 'S' ? mentah(' checked') : ''}> Salah</label></div></div>`;
+        <label>${ikon('check')}<input type="radio" name="k${i}" value="B" data-masuk="soal-kunci"${bs[i] === 'B' ? mentah(' checked') : ''}> <span data-lb="0">${lab[0]}</span></label>
+        <label>${ikon('check')}<input type="radio" name="k${i}" value="S" data-masuk="soal-kunci"${bs[i] === 'S' ? mentah(' checked') : ''}> <span data-lb="1">${lab[1]}</span></label></div></div>`;
   })}</div>`;
 }
+/** T11.0: pilihan label (pasangan siap pakai atau ketik sendiri) untuk soal Benar–Salah di editor. */
+function htmlPilihLabelBs(lab) {
+  const idx = labelBsIndeks(lab);
+  return h`<div class="label-bs" data-uji="label-bs">
+    <div class="isian"><label for="so-label">Pilihan jawaban di tabel siswa</label>
+      <select class="kontrol" id="so-label" name="label_pilih" data-masuk="soal-label" data-uji="so-label">${LABEL_BS_PRESET.map(function (pr, i) { return h`<option value="${String(i)}"${idx === i ? mentah(' selected') : ''}>${pr[0]} / ${pr[1]}</option>`; })}<option value="lain"${idx < 0 ? mentah(' selected') : ''}>Ketik sendiri…</option></select></div>
+    <div class="label-bs-sendiri" data-uji="label-bs-sendiri"${idx < 0 ? '' : mentah(' hidden')}>
+      <div class="isian"><label for="so-label-a">Pilihan pertama (kolom kiri)</label><input class="kontrol" id="so-label-a" name="label_a" type="text" maxlength="${String(LABEL_BS_MAKS)}" value="${idx < 0 ? lab[0] : ''}" placeholder="Contoh: Sesuai" data-masuk="soal-label" autocomplete="off" data-uji="so-label-a"></div>
+      <div class="isian"><label for="so-label-b">Pilihan kedua (kolom kanan)</label><input class="kontrol" id="so-label-b" name="label_b" type="text" maxlength="${String(LABEL_BS_MAKS)}" value="${idx < 0 ? lab[1] : ''}" placeholder="Contoh: Tidak sesuai" data-masuk="soal-label" autocomplete="off" data-uji="so-label-b"></div></div>
+    <p class="bantu">Hanya tulisannya yang berganti. Pilihan pertama dinilai seperti "Benar" dan pilihan kedua seperti "Salah", jadi kunci dan nilai tidak terpengaruh.</p></div>`;
+}
+/** Pasangan label yang sedang dipilih di formulir (untuk tampilan; kosong diisi pengganti). Tanpa pilihan label di formulir: dari data-label, atau bawaan. */
+function bacaLabelForm(form) {
+  const pil = form && form.elements ? form.elements.label_pilih : null;
+  if (!pil) {
+    const a = form && form.getAttribute ? form.getAttribute('data-label') : '';
+    const pr = a ? a.split('|') : [];
+    return pr.length === 2 && pr[0] && pr[1] ? [pr[0], pr[1]] : ['Benar', 'Salah'];
+  }
+  if (pil.value !== 'lain') return LABEL_BS_PRESET[parseInt(pil.value, 10)] || ['Benar', 'Salah'];
+  const a = String(form.elements.label_a.value || '').trim(), b = String(form.elements.label_b.value || '').trim();
+  return [a || 'Pilihan 1', b || 'Pilihan 2'];
+}
+function periksaLabelForm(form) {
+  const pil = form.elements.label_pilih;
+  if (!pil) return { ok: true, lab: ['Benar', 'Salah'], pesan: '' };
+  if (pil.value !== 'lain') return { ok: true, lab: bacaLabelForm(form), pesan: '' };
+  const a = String(form.elements.label_a.value || '').trim(), b = String(form.elements.label_b.value || '').trim();
+  const m = labelBsMasalah(a, b);
+  return { ok: !m, lab: [a, b], pesan: m };
+}
+function perbaruiLabelForm(form) {
+  const lab = bacaLabelForm(form);
+  semua('[data-lb="0"]', form).forEach(function (n) { n.textContent = lab[0]; });
+  semua('[data-lb="1"]', form).forEach(function (n) { n.textContent = lab[1]; });
+  const pil = form.elements.label_pilih;
+  if (pil && pil.value !== 'lain') form.setAttribute('data-label-terakhir', lab.join('|'));
+  perbaruiStatusKunci(form);
+}
+MASUKAN['soal-label'] = function (t) {
+  const form = t.form; if (!form) return;
+  if (t.name === 'label_pilih') {
+    const kotak = el('.label-bs-sendiri', form);
+    if (kotak) kotak.hidden = t.value !== 'lain';
+    if (t.value === 'lain') {
+      const awal = (form.getAttribute('data-label-terakhir') || '').split('|');
+      if (kotak) kotak.hidden = false;
+      if (!String(form.elements.label_a.value || '').trim() && !String(form.elements.label_b.value || '').trim() && awal.length === 2) { form.elements.label_a.value = awal[0]; form.elements.label_b.value = awal[1]; }
+    }
+  }
+  perbaruiLabelForm(form);
+};
 function bacaKunciForm(form, jenis) {
   if (jenis === 'PG') { const r = form.querySelector('input[name="kunci_pg"]:checked'); return r ? r.value : ''; }
   const out = [];
   for (let i = 0; i < 3; i++) { const r = form.querySelector('input[name="k' + i + '"]:checked'); out.push(r ? r.value : ''); }
   return out.every(Boolean) ? out.join(',') : '';
 }
-function statusKunci(jenis, kunci) {
+function statusKunci(jenis, kunci, label) {
+  const lab = labelBs(jenis === 'BS' ? label : null);
   if (jenis === 'PG') return kunci ? { ok: true, teks: 'Kunci jawaban: ' + kunci + '.' } : { ok: false, teks: 'Pilih satu jawaban yang benar (A–D).' };
-  if (!kunci) return { ok: false, teks: 'Pilih Benar atau Salah untuk ketiga pernyataan.' };
+  if (!kunci) return { ok: false, teks: 'Pilih ' + lab[0] + ' atau ' + lab[1] + ' untuk ketiga pernyataan.' };
   const b = kunci.split(',').filter(function (x) { return x === 'B'; }).length;
   if (jenis === 'MCMA' && b !== 2) return { ok: false, teks: 'Kunci MCMA harus tepat dua Benar dan satu Salah (sekarang ' + b + ' Benar).' };
-  if (jenis === 'BS' && (b === 0 || b === 3)) return { ok: false, teks: 'Kunci Benar–Salah harus bervariasi: tidak boleh semua Benar atau semua Salah.' };
-  return { ok: true, teks: 'Kunci sah: ' + kunci.split(',').map(function (x) { return x === 'B' ? 'Benar' : 'Salah'; }).join(' · ') + '.' };
+  if (jenis === 'BS' && (b === 0 || b === 3)) return { ok: false, teks: 'Kunci Benar–Salah harus bervariasi: tidak boleh semua ' + lab[0] + ' atau semua ' + lab[1] + '.' };
+  return { ok: true, teks: 'Kunci sah: ' + kunci.split(',').map(function (x) { return x === 'B' ? lab[0] : lab[1]; }).join(' · ') + '.' };
 }
 function jenisForm(form) { const r = form.elements.jenis; if (!r) return 'PG'; return (r.value !== undefined && r.value !== '') ? r.value : (r.length ? (Array.prototype.filter.call(r, function (x) { return x.checked; })[0] || r[0]).value : 'PG'); }
 function paketLonggar() { return !!(edSt.paket && edSt.paket.status === 'Draf' && !(edSt.paket.jumlahPercobaan > 0)); }
@@ -7791,7 +7866,7 @@ function perbaruiStatusKunci(form) {
   const kunciForm = bacaKunciForm(form, jenis);
   const s = !kunciForm && paketLonggar()
     ? { ok: true, teks: (jenis === 'PG' ? 'Kunci belum dipilih.' : 'Kunci belum lengkap.') + ' Soal tetap bisa disimpan sebagai draf; kunci wajib sebelum paket diterbitkan.' }
-    : statusKunci(jenis, kunciForm);
+    : statusKunci(jenis, kunciForm, jenis === 'BS' ? bacaLabelForm(form) : null);
   const w = el('#soal-status-kunci', form);
   if (w) pasang(w, h`<span class="status-kunci ${s.ok ? 'ok' : 'salah'}">${ikon(s.ok ? 'check-circle' : 'alert-circle', 'ikon-sm')} ${s.teks}</span>`);
 }
@@ -7804,8 +7879,9 @@ MASUKAN['soal-jenis'] = function (r) {
     try { return bacaKaya(e, { maks: 100000 }); } catch (x) { return ''; }
   });
   const jenis = r.value;
-  pasang(el('#soal-opsi', form), htmlOpsiSoal(jenis, lama, ''));
+  pasang(el('#soal-opsi', form), htmlOpsiSoal(jenis, lama, '', null));
   aktifkanPenyunting(form);
+  if (jenis === 'BS') perbaruiLabelForm(form);
   const ket = el('#soal-ket-jenis', form);
   if (ket) ket.textContent = ketJenis(jenis);
   perbaruiStatusKunci(form);
@@ -7828,10 +7904,10 @@ function bukaFormSoal(s) {
       ${htmlBilahPenyunting()}
       <div class="isian"><label id="so-stimulus-l" for="so-stimulus">Teks bacaan atau konteks <span class="opsional">(opsional)</span></label>${htmlIsianKaya({ nama: 'stimulus', id: 'so-stimulus', labelId: 'so-stimulus-l', nilai: s ? s.stimulus : '', placeholder: 'Teks bacaan, tabel singkat, atau konteks soal' })}</div>
       <div class="isian"><label id="so-tanya-l" for="so-tanya">Pertanyaan</label>${htmlIsianKaya({ nama: 'pertanyaan', id: 'so-tanya', labelId: 'so-tanya-l', nilai: s ? s.pertanyaan : '', placeholder: 'Tulis pertanyaan', fokusAwal: !baru, utama: true })}</div>
-      <div id="soal-opsi">${htmlOpsiSoal(jenis, s ? s.opsi : [], s ? s.kunci : '')}</div>
+      <div id="soal-opsi">${htmlOpsiSoal(jenis, s ? s.opsi : [], s ? s.kunci : '', s ? s.labelBs : null)}</div>
       <div id="soal-status-kunci" aria-live="polite"></div>
       ${s && s.kunciStatus === 'beda' ? h`<div class="peringatan peringatan-waspada" role="note" data-uji="so-kunci-beda">${ikon('alert-triangle')}<div>
-        <p class="tanpa-margin"><strong>Kunci beda dari hitungan Claude.</strong> Kunci dari dokumen: <strong data-uji="so-beda-guru">${kunciTeks(s)}</strong>. Hitungan Claude: <strong data-uji="so-beda-claude">${kunciTeks({ jenis: s.jenis, kunci: s.kunciClaude })}</strong>.</p>
+        <p class="tanpa-margin"><strong>Kunci beda dari hitungan Claude.</strong> Kunci dari dokumen: <strong data-uji="so-beda-guru">${kunciTeks(s)}</strong>. Hitungan Claude: <strong data-uji="so-beda-claude">${kunciTeks({ jenis: s.jenis, kunci: s.kunciClaude, labelBs: s.labelBs })}</strong>.</p>
         <p class="bantu">Paket belum bisa diterbitkan sebelum Anda memeriksanya. Ubah kunci bila hitungan Claude yang benar, atau tekan tombol ini bila kunci dokumen sudah benar, lalu simpan soal.</p>
         <button type="button" class="tombol tombol-garis" data-aksi="soal-tandai-periksa" aria-pressed="false" data-uji="so-diperiksa-tombol">${ikon('check-circle')}<span>Kunci sudah saya periksa</span></button></div></div>` : ''}
       ${s && s.kunciStatus === 'claude' ? h`<label class="saklar im-paham" data-uji="so-diperiksa-label"><input type="checkbox" id="so-diperiksa" name="kunci_diperiksa" data-uji="so-diperiksa"><span class="jalur"></span><span>Kunci sudah saya periksa. Kunci soal ini awalnya tebakan Claude, dan paket belum bisa diterbitkan sebelum Anda mencentang ini (atau mengubah kuncinya sendiri).</span></label>` : ''}
@@ -7842,7 +7918,7 @@ function bukaFormSoal(s) {
     aksi: [{ id: 'batal', label: 'Batal', gaya: 'diam' }, { id: 'simpan', label: 'Simpan soal', gaya: 'utama', tipe: 'submit', form: 'f-soal' }]
   });
   const form = el('#f-soal', api.el);
-  if (form) { perbaruiStatusKunci(form); aktifkanPenyunting(form); }
+  if (form) { if (form.elements.label_pilih) perbaruiLabelForm(form); else perbaruiStatusKunci(form); aktifkanPenyunting(form); }
 }
 AKSI['soal-baru'] = function () { bukaFormSoal(null); };
 AKSI['soal-tandai-periksa'] = function (b) {
@@ -7882,11 +7958,14 @@ KIRIM['soal-simpan'] = function (form) {
     opsi.push(o.nilai);
   }
   const kunci = bacaKunciForm(form, jenis);
-  const st = statusKunci(jenis, kunci);
+  const st = statusKunci(jenis, kunci, jenis === 'BS' ? bacaLabelForm(form) : null);
   if (!st.ok && !(longgar && !kunci)) { perbaruiStatusKunci(form); toast(st.teks, 'galat'); return; }
+  const labelPeriksa = jenis === 'BS' ? periksaLabelForm(form) : null;
+  if (labelPeriksa && !labelPeriksa.ok) { galatForm(form, labelPeriksa.pesan); const nb = form.elements.label_a; if (nb && nb.focus) nb.focus(); return; }
   const id = form.getAttribute('data-id');
   const pem = el('#so-pembahasan', form);
   const data = { id_paket: edSt.paket.id, jenis: jenis, pertanyaan: tanya.nilai, stimulus: st1.nilai, opsi: opsi, kunci: kunci, pembahasan: pem ? pem.value : '' };
+  if (labelPeriksa) data.label_bs = labelPeriksa.lab;   // T11.0: server menyederhanakan Benar|Salah menjadi kosong
   const dip = el('#so-diperiksa', form);
   const tombolPeriksa = el('[data-aksi="soal-tandai-periksa"]', form);
   if ((dip && dip.checked) || (tombolPeriksa && tombolPeriksa.getAttribute('aria-pressed') === 'true')) data.kunci_diperiksa = true;
@@ -8109,7 +8188,7 @@ function htmlSoalLengkap(x) {
     <ul class="ps-opsi" aria-label="${x.jenis === 'PG' ? 'Opsi jawaban' : 'Pernyataan'}">${(x.opsi || []).map(function (o, i) {
       const hr = 'ABCD'.charAt(i);
       const benar = x.jenis === 'PG' ? x.kunci === hr : bs[i] === 'B';
-      return h`<li class="ps-butir${x.jenis === 'PG' && benar ? ' kunci' : ''}"><span class="huruf" aria-hidden="true">${x.jenis === 'PG' ? hr : String(i + 1)}</span><div class="ps-teks ky">${kayaHtml(o)}</div>${x.jenis === 'PG' ? (benar ? h`<span class="lencana lencana-sukses">${ikon('check')} Kunci</span>` : '') : h`<span class="lencana ${benar ? 'lencana-sukses' : 'lencana-bahaya'}">${benar ? 'Benar' : 'Salah'}</span>`}</li>`;
+      return h`<li class="ps-butir${x.jenis === 'PG' && benar ? ' kunci' : ''}"><span class="huruf" aria-hidden="true">${x.jenis === 'PG' ? hr : String(i + 1)}</span><div class="ps-teks ky">${kayaHtml(o)}</div>${x.jenis === 'PG' ? (benar ? h`<span class="lencana lencana-sukses">${ikon('check')} Kunci</span>` : '') : h`<span class="lencana ${benar ? 'lencana-sukses' : 'lencana-bahaya'}">${labelBs(x.jenis === 'BS' ? x.labelBs : null)[benar ? 0 : 1]}</span>`}</li>`;
     })}</ul>
   </div>`;
 }
@@ -10057,11 +10136,12 @@ function htmlPilihKunci(s) {
         <label class="kunci-pg">${ikon('check')}<input type="radio" name="kunci_pg" value="${hr}" data-masuk="soal-kunci"${hurufKunci === hr ? mentah(' checked') : ''}><span>Kunci</span></label></div>`;
     })}</div></fieldset>`;
   }
+  const lab = labelBs(s.jenis === 'BS' ? s.labelBs : null);
   return h`<fieldset class="isian fieldset-polos"><legend class="label">Kunci setiap pernyataan</legend><div class="opsi-soal" role="group">${[0, 1, 2].map(function (i) {
     return h`<div class="opsi-baris"><span class="huruf" aria-hidden="true">${i + 1}</span><div class="tanpa-margin pecah ky">${kayaHtml(s.opsi[i] || '')}</div>
       <div class="segmen" role="radiogroup" aria-label="Kunci pernyataan ${i + 1}">
-        <label>${ikon('check')}<input type="radio" name="k${i}" value="B" data-masuk="soal-kunci"${bs[i] === 'B' ? mentah(' checked') : ''}> Benar</label>
-        <label>${ikon('check')}<input type="radio" name="k${i}" value="S" data-masuk="soal-kunci"${bs[i] === 'S' ? mentah(' checked') : ''}> Salah</label></div></div>`;
+        <label>${ikon('check')}<input type="radio" name="k${i}" value="B" data-masuk="soal-kunci"${bs[i] === 'B' ? mentah(' checked') : ''}> ${lab[0]}</label>
+        <label>${ikon('check')}<input type="radio" name="k${i}" value="S" data-masuk="soal-kunci"${bs[i] === 'S' ? mentah(' checked') : ''}> ${lab[1]}</label></div></div>`;
   })}</div></fieldset>`;
 }
 
@@ -10078,7 +10158,7 @@ AKSI['kr-mulai'] = function (b) {
       : h`<p class="tanpa-margin">Soal ini <strong>dihitung kembali</strong> pada semua percobaan yang memuatnya, dengan kunci yang tertulis di bawah.</p>`);
   modal({
     judul: judul, lebar: true,
-    badan: h`<form id="f-koreksi" data-kirim="kr-tinjau" data-tindakan="${tindakan}" data-id="${s.id}" novalidate>
+    badan: h`<form id="f-koreksi" data-kirim="kr-tinjau" data-tindakan="${tindakan}" data-id="${s.id}" data-label="${s.jenis === 'BS' ? labelBs(s.labelBs).join('|') : ''}" novalidate>
       <div data-galat aria-live="polite"></div>
       <input type="hidden" name="jenis" value="${s.jenis}">
       <div class="kotak-soal"><span class="lencana lencana-primer">${LABEL_JENIS_PENDEK[s.jenis]}</span><div class="pertanyaan pecah ky">${kayaHtml(s.pertanyaan)}</div></div>
@@ -10100,7 +10180,7 @@ KIRIM['kr-tinjau'] = function (form) {
   const data = { id_paket: edSt.paket.id, id_soal: idSoal, tindakan: tindakan };
   if (tindakan === 'ubah_kunci') {
     const kunci = bacaKunciForm(form, s.jenis);
-    const st = statusKunci(s.jenis, kunci);
+    const st = statusKunci(s.jenis, kunci, s.jenis === 'BS' ? s.labelBs : null);
     if (!st.ok) { perbaruiStatusKunci(form); galatForm(form, st.teks); return; }
     if (kunci === s.kunci) { galatForm(form, 'Kunci baru sama dengan kunci sekarang. Pilih kunci yang berbeda.'); return; }
     data.kunci = kunci;
@@ -10119,7 +10199,7 @@ KIRIM['kr-tinjau'] = function (form) {
 
 function bukaPratinjau(d, data, alasan, s) {
   const no = nomorSoalDiPaket(s.id);
-  const baris = d.tindakan === 'ubah_kunci' ? 'Kunci ' + (no ? 'soal nomor ' + no : 'soal') + ' diubah dari ' + kunciTeks({ jenis: s.jenis, kunci: d.soal.kunciSekarang }) + ' menjadi ' + kunciTeks({ jenis: s.jenis, kunci: d.soal.kunciBaru }) + '.'
+  const baris = d.tindakan === 'ubah_kunci' ? 'Kunci ' + (no ? 'soal nomor ' + no : 'soal') + ' diubah dari ' + kunciTeks({ jenis: s.jenis, kunci: d.soal.kunciSekarang, labelBs: s.labelBs }) + ' menjadi ' + kunciTeks({ jenis: s.jenis, kunci: d.soal.kunciBaru, labelBs: s.labelBs }) + '.'
     : (d.tindakan === 'batalkan_soal' ? 'Soal ' + (no ? 'nomor ' + no : '') + ' dibatalkan dan tidak ikut dinilai.' : 'Soal dipulihkan dan ikut dinilai kembali.');
   modal({
     judul: 'Dampak koreksi', lebar: true, tahan: true,
@@ -10415,15 +10495,22 @@ const IM_GALAT_FORM = ['VALIDASI', 'FORMAT', 'UKURAN', 'BERKAS_BESAR', 'TERENKRI
 const IM_GALAT_TUTUP = ['STATUS', 'TERKUNCI', 'TIDAK_ADA', 'DITOLAK'];
 const IM_JENIS = ['PG', 'MCMA', 'BS'];
 
+/** T11.0: label dari server ("kiri|kanan" atau kosong) menjadi larik [kiri, kanan]. */
+function imLabelDariServer(t) {
+  const pr = String(t || '').split('|');
+  return pr.length === 2 && pr[0] && pr[1] ? [pr[0], pr[1]] : ['Benar', 'Salah'];
+}
 function imBuatModel(x) {
   const bs = x.kunciPernyataan ? String(x.kunciPernyataan).split(',') : [];
   const s = {
     no: x.no, jenis: x.jenis || '', pertanyaan: x.pertanyaan || '', opsi: (x.opsi || []).slice(),
     kunciPg: x.kunci || '', kunciBs: [bs[0] || '', bs[1] || '', bs[2] || ''],
+    label: imLabelDariServer(x.labelBs), labelLain: false,
     catatan: (x.catatan || []).filter(function (t) { return !IM_RE_CATATAN_GAMBAR.test(t); }), gambar: !!x.gambar, rumus: !!x.rumus, dariTabel: !!x.dariTabel, duplikat: x.duplikat || '', dipilih: false,
     dariFormat: !!x.dariFormat, stimulus: x.stimulus || '', pembahasan: x.pembahasan || '', kunciSumber: x.kunciSumber || '', keyakinan: x.keyakinan || '',
     kunciClaude: x.kunciClaude || '', kunciBanding: x.kunciBanding || 'tidak_dicocokkan', alasanBeda: ''
   };
+  s.labelLain = labelBsIndeks(s.label) < 0;
   s.kunciAsli = imKunciSekarang(s);
   if (s.kunciBanding === 'beda') {
     for (let k = 0; k < s.catatan.length; k++) {
@@ -10447,10 +10534,11 @@ function imKunciStatus(s) {
   if (s.kunciSumber === 'claude' && imKunciSekarang(s) === s.kunciAsli) return 'claude';
   return '';
 }
-function imTeksKunci(jenis, k) {
+function imTeksKunci(jenis, k, label) {
   if (!k) return 'belum dipilih';
   if (jenis === 'PG') return k;
-  return String(k).split(',').map(function (x, i) { return (i + 1) + ': ' + (x === 'B' ? 'Benar' : x === 'S' ? 'Salah' : '?'); }).join(' · ');
+  const lab = labelBs(jenis === 'BS' ? label : null);
+  return String(k).split(',').map(function (x, i) { return (i + 1) + ': ' + (x === 'B' ? lab[0] : x === 'S' ? lab[1] : '?'); }).join(' · ');
 }
 function imJumlahButir(s) { return s.jenis === 'PG' ? 4 : 3; }
 function imOpsiN(s) { const n = imJumlahButir(s); const o = []; for (let i = 0; i < n; i++) o.push(s.opsi[i] || ''); return o; }
@@ -10473,12 +10561,18 @@ function imKurang(s) {
     if (!/^[A-D]$/.test(s.kunciPg)) k.push('Pilih kunci jawaban (A–D).');
   } else {
     const kb = s.kunciBs.slice(0, 3);
-    if (kb.some(function (x) { return x !== 'B' && x !== 'S'; })) k.push('Pilih Benar atau Salah untuk ketiga pernyataan.');
+    if (kb.some(function (x) { return x !== 'B' && x !== 'S'; })) k.push(s.jenis === 'BS' ? 'Pilih ' + (s.label[0] || 'pilihan pertama') + ' atau ' + (s.label[1] || 'pilihan kedua') + ' untuk ketiga pernyataan.' : 'Pilih Benar atau Salah untuk ketiga pernyataan.');
     else if (s.jenis === 'MCMA' && kb.filter(function (x) { return x === 'B'; }).length !== 2) k.push('MCMA: tepat dua pernyataan Benar dan satu Salah.');
     else if (s.jenis === 'BS' && kb.every(function (x) { return x === kb[0]; })) k.push('Benar–Salah: kunci harus bervariasi, tidak boleh ketiganya sama.');
   }
+  imMasalahLabel(s).forEach(function (t) { k.push(t); });
   imMasalahGambar(s).forEach(function (t) { k.push(t); });
   return k;
+}
+function imMasalahLabel(s) {
+  if (s.jenis !== 'BS' || !s.labelLain) return [];
+  const m = labelBsMasalah(s.label[0], s.label[1]);
+  return m ? ['Pilihan jawaban: ' + m] : [];
 }
 function imLengkap(s) { return imKurang(s).length === 0; }
 function imGalat(s) {
@@ -10497,6 +10591,7 @@ function imGalat(s) {
       else if (s.jenis === 'BS' && kb.every(function (x) { return x === kb[0]; })) k.push('Benar–Salah: kunci harus bervariasi, tidak boleh ketiganya sama.');
     }
   }
+  imMasalahLabel(s).forEach(function (t) { k.push(t); });
   imMasalahGambar(s).forEach(function (t) { k.push(t); });
   return k;
 }
@@ -10507,7 +10602,8 @@ function imRuang() { return imSt.hasil ? imSt.hasil.ruang : 0; }
 function imBentukKirim(s) {
   return {
     no: s.no, jenis: s.jenis, pertanyaan: s.pertanyaan.trim(), opsi: imOpsiN(s).map(function (t) { return t.trim(); }),
-    kunci: imKunciLengkap(s), stimulus: s.stimulus.trim(), pembahasan: s.pembahasan.trim(), kunciStatus: imKunciStatus(s), kunciClaude: s.kunciClaude
+    kunci: imKunciLengkap(s), stimulus: s.stimulus.trim(), pembahasan: s.pembahasan.trim(), kunciStatus: imKunciStatus(s), kunciClaude: s.kunciClaude,
+    labelBs: s.jenis === 'BS' ? [String(s.label[0] || '').trim(), String(s.label[1] || '').trim()] : null
   };
 }
 
@@ -10630,13 +10726,18 @@ function htmlImBadanKartu(s, i) {
           ${['A', 'B', 'C', 'D'].map(function (x) { return h`<option value="${x}"${s.kunciPg === x ? mentah(' selected') : ''}>${x}</option>`; })}
         </select></div>`;
   } else if (s.jenis) {
-    butir = h`<div class="im-butir" role="group" aria-label="Pernyataan">${imOpsiN(s).map(function (t, k) {
+    const lab = labelBs(s.jenis === 'BS' ? [String(s.label[0] || '').trim() || 'Pilihan 1', String(s.label[1] || '').trim() || 'Pilihan 2'] : null);
+    const pilihLabel = s.jenis !== 'BS' ? '' : h`<div class="im-label-bs" data-uji="im-label-bs"><div class="isian"><label for="im-lb-${i}">Pilihan jawaban di tabel siswa</label>
+        <select class="kontrol" id="im-lb-${i}" data-masuk="impor-isi" data-i="${i}" data-bidang="labelPilih" data-uji="im-label-pilih">${LABEL_BS_PRESET.map(function (pr, n) { return h`<option value="${String(n)}"${!s.labelLain && labelBsIndeks(s.label) === n ? mentah(' selected') : ''}>${pr[0]} / ${pr[1]}</option>`; })}<option value="lain"${s.labelLain ? mentah(' selected') : ''}>Ketik sendiri…</option></select></div>
+        ${s.labelLain ? h`<div class="label-bs-sendiri"><div class="isian"><label for="im-la-${i}">Pilihan pertama (kiri)</label><input class="kontrol" id="im-la-${i}" type="text" maxlength="${String(LABEL_BS_MAKS)}" value="${s.label[0]}" data-masuk="impor-isi" data-i="${i}" data-bidang="labelA" autocomplete="off" data-uji="im-label-a"></div>
+          <div class="isian"><label for="im-lc-${i}">Pilihan kedua (kanan)</label><input class="kontrol" id="im-lc-${i}" type="text" maxlength="${String(LABEL_BS_MAKS)}" value="${s.label[1]}" data-masuk="impor-isi" data-i="${i}" data-bidang="labelB" autocomplete="off" data-uji="im-label-b"></div></div>` : ''}</div>`;
+    butir = h`${pilihLabel}<div class="im-butir" role="group" aria-label="Pernyataan">${imOpsiN(s).map(function (t, k) {
       return h`<div class="im-pernyataan"><div class="isian"><label for="im-o-${i}-${k}">Pernyataan ${k + 1}</label><input class="kontrol" id="im-o-${i}-${k}" type="text" value="${t}" data-masuk="impor-isi" data-i="${i}" data-bidang="opsi" data-k="${k}" autocomplete="off"></div>
         <div class="isian"><label for="im-b-${i}-${k}">Kunci pernyataan ${k + 1}</label>
           <select class="kontrol" id="im-b-${i}-${k}" data-masuk="impor-isi" data-i="${i}" data-bidang="kunciBs" data-k="${k}" data-uji="im-kunci-bs">
             <option value=""${s.kunciBs[k] === '' ? mentah(' selected') : ''}>— pilih —</option>
-            <option value="B"${s.kunciBs[k] === 'B' ? mentah(' selected') : ''}>Benar</option>
-            <option value="S"${s.kunciBs[k] === 'S' ? mentah(' selected') : ''}>Salah</option>
+            <option value="B"${s.kunciBs[k] === 'B' ? mentah(' selected') : ''}>${lab[0]}</option>
+            <option value="S"${s.kunciBs[k] === 'S' ? mentah(' selected') : ''}>${lab[1]}</option>
           </select></div></div>`;
     })}</div>`;
   }
@@ -10667,7 +10768,7 @@ function htmlImBeda(s) {
   const diubah = imKunciSekarang(s) !== s.kunciAsli;
   return h`<div class="im-beda" role="note" data-uji="im-kunci-beda">${ikon('alert-triangle')}<div>
     <strong>Kunci beda dari hitungan Claude</strong>
-    <dl class="im-beda-kunci"><div><dt>Kunci dari guru (dokumen)</dt><dd data-uji="im-beda-guru">${imTeksKunci(s.jenis, s.kunciAsli)}</dd></div><div><dt>Hitungan Claude</dt><dd data-uji="im-beda-claude">${imTeksKunci(s.jenis, s.kunciClaude)}</dd></div></dl>
+    <dl class="im-beda-kunci"><div><dt>Kunci dari guru (dokumen)</dt><dd data-uji="im-beda-guru">${imTeksKunci(s.jenis, s.kunciAsli, s.label)}</dd></div><div><dt>Hitungan Claude</dt><dd data-uji="im-beda-claude">${imTeksKunci(s.jenis, s.kunciClaude, s.label)}</dd></div></dl>
     ${s.alasanBeda ? h`<p class="tanpa-margin" data-uji="im-beda-alasan">${s.alasanBeda}</p>` : ''}
     <p class="bantu tanpa-margin">${diubah ? 'Anda sudah mengubah kunci soal ini, jadi dianggap sudah diperiksa.' : 'Setelah diimpor, paket belum bisa diterbitkan sebelum Anda memeriksa soal ini di editor.'}</p></div></div>`;
 }
@@ -10779,6 +10880,19 @@ MASUKAN['impor-isi'] = function (t) {
   else if (bidang === 'opsi') s.opsi[k] = t.value;
   else if (bidang === 'kunciPg') s.kunciPg = t.value;
   else if (bidang === 'kunciBs') s.kunciBs[k] = t.value;
+  else if (bidang === 'labelA') s.label[0] = t.value;
+  else if (bidang === 'labelB') s.label[1] = t.value;
+  else if (bidang === 'labelPilih') {
+    if (t.value === 'lain') s.labelLain = true;
+    else { s.labelLain = false; s.label = (LABEL_BS_PRESET[parseInt(t.value, 10)] || LABEL_BS_PRESET[0]).slice(); }
+    s.dipilih = false;
+    const li = el('.im-kartu[data-i="' + i + '"]');
+    if (li) {
+      pasang(el('[data-im-badan]', li), htmlImBadanKartu(s, i));
+      const lagi = el('#im-lb-' + i);
+      if (lagi) lagi.focus();
+    }
+  }
   else if (bidang === 'jenis') {
     if (s.jenis === t.value) return;
     s.jenis = t.value;
@@ -12090,8 +12204,8 @@ function hnJawabanTeks(b, panjang) {
   }
   const idx = (b.opsi || []).map(function (o, i) { return i; });
   return {
-    jawaban: idx.map(function (i) { return (i + 1) + ') ' + teksBS(jawabanPernyataan(b.jenis, b.jawaban, i)); }).join('\n'),
-    kunci: idx.map(function (i) { return (i + 1) + ') ' + (b.kunci ? teksBS(b.kunci[i]) : '—'); }).join('\n')
+    jawaban: idx.map(function (i) { return (i + 1) + ') ' + teksBS(jawabanPernyataan(b.jenis, b.jawaban, i), b.label); }).join('\n'),
+    kunci: idx.map(function (i) { return (i + 1) + ') ' + (b.kunci ? teksBS(b.kunci[i], b.label) : '—'); }).join('\n')
   };
 }
 const HN_WARNA_STATUS = { benar: 'benar', sebagian: 'sebagian', salah: 'salah', kosong: 'redam' };
@@ -12430,7 +12544,8 @@ const wdBaris = function (sel, o) { return '<w:tr><w:trPr><w:cantSplit/>' + (o &
 function wdKunciTeks(s) {
   if (!s.kunci) return '—';
   if (s.jenis === 'PG') return s.kunci;
-  return String(s.kunci).split(',').map(function (x) { return x.trim(); }).join(' – ');
+  const lab = s.jenis === 'BS' ? labelBs(s.labelBs) : null;
+  return String(s.kunci).split(',').map(function (x) { x = x.trim(); return lab && !labelBsBawaan(lab) ? (x === 'B' ? lab[0] : (x === 'S' ? lab[1] : x)) : x; }).join(' – ');
 }
 
 function wdSoal(s, d, ctx, kelompok) {
@@ -12452,12 +12567,13 @@ function wdSoal(s, d, ctx, kelompok) {
       x += wdBlok(Kaya.pohon(opsi[i]), { label: '☐', kiri: WD_KIRI + 454, gantung: 454, keepNext: i < 2, kosong: '[belum diisi]' }, ctx);
     }
   } else if (s.jenis === 'BS') {
-    x += wdPara(wdRun('Pilih Benar atau Salah untuk setiap pernyataan.', { i: true, kecil: true, abu: true }), { kiri: WD_KIRI, keepNext: true });
+    const lab = labelBs(s.labelBs);
+    x += wdPara(wdRun('Pilih ' + lab[0] + ' atau ' + lab[1] + ' untuk setiap pernyataan.', { i: true, kecil: true, abu: true }), { kiri: WD_KIRI, keepNext: true });
     const kol = [WD_LEBAR_HALAMAN - WD_KIRI - 2 * 1100, 1100, 1100];
     const baris = [wdBaris([
       wdSel(kol[0], wdPara(wdRun('Pernyataan', { b: true }), { jarak: 0, keepNext: true }), { warna: 'F3F4F6' }),
-      wdSel(kol[1], wdPara(wdRun('Benar', { b: true }), { jarak: 0, rata: 'center', keepNext: true }), { warna: 'F3F4F6' }),
-      wdSel(kol[2], wdPara(wdRun('Salah', { b: true }), { jarak: 0, rata: 'center', keepNext: true }), { warna: 'F3F4F6' })], { kepala: true })];
+      wdSel(kol[1], wdPara(wdRun(lab[0], { b: true }), { jarak: 0, rata: 'center', keepNext: true }), { warna: 'F3F4F6' }),
+      wdSel(kol[2], wdPara(wdRun(lab[1], { b: true }), { jarak: 0, rata: 'center', keepNext: true }), { warna: 'F3F4F6' })], { kepala: true })];
     for (let i = 0; i < 3; i++) {
       baris.push(wdBaris([
         wdSel(kol[0], wdBlok(Kaya.pohon(opsi[i]), { label: (i + 1) + '.', kiri: 340, gantung: 340, kosong: '[belum diisi]', keepNext: i < 2 }, ctx) || wdPara('', {})),
@@ -12505,7 +12621,7 @@ function wdBagianKunci(soal, ctx) {
     baris.push(wdBaris(sel));
   }
   x += wdTabel(kol, baris, 0);
-  if (adaCampur) x += wdPara(wdRun('Soal MCMA dan Benar–Salah: B = Benar, S = Salah, berurutan menurut pernyataan 1, 2, 3.', { kecil: true, abu: true, i: true }), { jarak: 60 });
+  if (adaCampur) x += wdPara(wdRun('Soal MCMA dan Benar–Salah: B = Benar, S = Salah, berurutan menurut pernyataan 1, 2, 3.' + (soal.some(function (s) { return s.jenis === 'BS' && !labelBsBawaan(labelBs(s.labelBs)); }) ? ' Soal Benar–Salah dengan pilihan lain ditulis dengan pilihannya.' : ''), { kecil: true, abu: true, i: true }), { jarak: 60 });
   if (adaTebakan) x += wdPara(wdRun('* Kunci ini masih tebakan dan belum diperiksa.', { kecil: true, abu: true, i: true }), { jarak: 60 });
   x += wdPara(wdRun('PEMBAHASAN'), { gaya: 'Bagian', keepNext: true });
   const ada = soal.filter(function (s) { return !Kaya.kosong(s.pembahasan); });

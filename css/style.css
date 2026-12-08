@@ -2022,3 +2022,13 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
   }
   #uj-isi .opsi-ujian .ky-gambar-bungkus::after { display: none; }
 }
+
+/* T11.0: pilihan jawaban soal Benar–Salah yang bukan "Benar / Salah" (Sesuai / Tidak sesuai, Setuju / Tidak setuju, dll.).
+   Aturan lebar hanya berlaku bila labelnya khusus (kelas tabel-bs-label), sehingga tampilan bawaan tidak berubah. */
+.tabel-bs-label .kolom-pilih { width: 8rem; overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 639px) { .tabel-bs-label .kolom-pilih { width: 6.25rem; font-size: .875rem; padding-left: .375rem; padding-right: .375rem; } }
+.label-bs { margin: 0 0 .75rem; }
+.label-bs-sendiri { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.label-bs-sendiri[hidden] { display: none; }
+@media (max-width: 479px) { .label-bs-sendiri { grid-template-columns: 1fr; } }
+.im-label-bs { margin: 0 0 .75rem; }
