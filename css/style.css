@@ -2032,3 +2032,19 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
 .label-bs-sendiri[hidden] { display: none; }
 @media (max-width: 479px) { .label-bs-sendiri { grid-template-columns: 1fr; } }
 .im-label-bs { margin: 0 0 .75rem; }
+
+/* ── T12.0: Materi Soal ── */
+.mtr-cakupan-baris { margin-bottom: 1rem; }
+.mtr-cakupan-baris:last-of-type { margin-bottom: .75rem; }
+.mtr-cakupan-baris .baris-bungkus { justify-content: space-between; gap: .25rem .75rem; margin-bottom: .375rem; }
+.mtr-langkah { margin: 0 0 1rem; padding-left: 1.25rem; display: grid; gap: .375rem; }
+.mtr-kelompok { margin: 1.25rem 0 .5rem; font-size: 1rem; color: var(--text-muted); font-weight: 700; }
+.mtr-ringkas { padding: .75rem 1rem; background: var(--surface-2); border-radius: var(--r-md); line-height: 1.5; }
+.lencana-materi { max-width: 100%; white-space: normal; text-align: left; }
+.mtr-ekspor .saklar, #mtr-impor .saklar { margin-top: .5rem; }
+#mtr-impor .tabel td { vertical-align: top; }
+@media (min-width: 1180px) { #mtr-impor .tabel .sel-aksi { width: 1%; } }
+.mtr-sel .lencana { white-space: normal; max-width: 100%; text-align: left; }
+.mtr-sel { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1179px) { .tabel td .mtr-sel { flex: 1; text-align: left; } }
+@media (max-width: 1179px) { #mtr-impor .tabel tbody, #mtr-daftar .tabel tbody { grid-template-columns: minmax(0, 1fr); } #mtr-impor .tabel tr, #mtr-daftar .tabel tr { min-width: 0; } }
