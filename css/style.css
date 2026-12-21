@@ -2048,3 +2048,35 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
 .mtr-sel { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 1179px) { .tabel td .mtr-sel { flex: 1; text-align: left; } }
 @media (max-width: 1179px) { #mtr-impor .tabel tbody, #mtr-daftar .tabel tbody { grid-template-columns: minmax(0, 1fr); } #mtr-impor .tabel tr, #mtr-daftar .tabel tr { min-width: 0; } }
+
+/* ── T13.0: Capaian Materi (guru) dan Materi Saya (siswa) ── */
+.cpm-saring { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1rem; }
+.cpm-saring .isian { flex: 1 1 9rem; min-width: 0; }
+.cpm-ringkas { margin: 0 0 1rem; }
+.cpm-kisi { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1100px) { .cpm-kisi { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.cpm-daftar { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .375rem; }
+.cpm-baris { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; align-items: center; width: 100%; text-align: left; padding: .625rem .75rem; border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; box-sizing: border-box; }
+button.cpm-baris { cursor: pointer; }
+button.cpm-baris:hover { border-color: var(--border-strong); }
+.cpm-baris[aria-current="true"] { background: var(--primary-soft); color: var(--on-primary-soft); box-shadow: 0 0 0 1px var(--primary-text); }
+.cpm-baik { border-left-color: var(--success); }
+.cpm-cukup { border-left-color: var(--warn-border); }
+.cpm-perlu { border-left-color: var(--danger); }
+.cpm-belum { border-left-color: var(--border-strong); }
+.cpm-tanpa-data-daftar { margin-top: 1rem; padding: .625rem .75rem; border: 1px dashed var(--border-strong); border-radius: var(--r-md); color: var(--text-muted); }
+.cpm-tanpa-data-daftar summary { cursor: pointer; font-weight: 600; }
+.cpm-nama-saja { margin: .5rem 0 0; padding-left: 1.25rem; display: grid; gap: .125rem; font-size: .875rem; }
+.cpm-nama { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.cpm-angka { font-family: var(--font-angka); font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+.cpm-bar { grid-column: 1 / -1; height: .5rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.cpm-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--primary-text); }
+.cpm-baik .cpm-bar > span { background: var(--success); }
+.cpm-cukup .cpm-bar > span { background: var(--warn-border); }
+.cpm-perlu .cpm-bar > span { background: var(--danger); }
+.cpm-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; font-size: .8125rem; color: var(--text-muted); }
+.cpm-baris[aria-current="true"] .cpm-sub { color: var(--on-primary-soft); }
+.cpm-sebaran { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin: 0 0 .75rem; }
+.cpm-chip { display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; }
+.cpm-mapel { margin-bottom: 1rem; }
+@media (prefers-reduced-motion: no-preference) { .cpm-bar > span { transition: width .6s ease-out; } }

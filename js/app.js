@@ -1091,7 +1091,7 @@ function transport() { return window.SiapHttp && typeof window.SiapHttp.kirim ==
 
 const BATAS_PANJANG_MS = 180000;
 const BATAS_BIASA_MS = 90000;
-const AKSI_MUATAN_BESAR = { 'media.unggah': 1, 'pustaka.unggah': 1, 'pembahasan.unggah': 1, 'materi.berkas': 1, 'impor.analisis': 1, 'impor.simpan': 1, 'materisoal.analisis': 1, 'materisoal.terapkan': 1, 'berizin.ujiKirim': 1, 'banner.simpan': 1 };
+const AKSI_MUATAN_BESAR = { 'media.unggah': 1, 'pustaka.unggah': 1, 'pembahasan.unggah': 1, 'materi.berkas': 1, 'impor.analisis': 1, 'impor.simpan': 1, 'materisoal.analisis': 1, 'materisoal.terapkan': 1, 'capaian.kelas': 1, 'berizin.ujiKirim': 1, 'banner.simpan': 1 };
 
 const ULANG_OTOMATIS = { 'sesi.masuk': 8, 'ujian.mulai': 14, 'token.mulai': 14, 'pembahasan.unduh': 6 };
 const GALAT_SERVER_ULANG_MAKS = 3;
@@ -1339,7 +1339,7 @@ const CACHE_BACA = {
 
 const BACA_NETRAL = {
   'app.mulai': 1, 'app.siap': 1, 'sesi.saya': 1, 'sesi.peserta': 1, 'token.periksa': 1, 'ujian.muat': 1, 'ujian.hasil': 1,
-  'percobaan.detail': 1, 'pantau.sekarang': 1, 'perkembangan.cari': 1, 'perkembangan.siswa': 1, 'peringkat.siswa': 1, 'audit.daftar': 1, 'audit.verifikasi': 1, 'backup.status': 1, 'backup.daftar': 1, 'paket.ambil': 1,
+  'percobaan.detail': 1, 'pantau.sekarang': 1, 'perkembangan.cari': 1, 'perkembangan.siswa': 1, 'capaian.kelas': 1, 'capaian.siswa': 1, 'capaian.saya': 1, 'peringkat.siswa': 1, 'audit.daftar': 1, 'audit.verifikasi': 1, 'backup.status': 1, 'backup.daftar': 1, 'paket.ambil': 1,
   'akun.ambil': 1, 'materi.riwayat': 1, 'pembahasan.daftar': 1, 'soal.cari': 1, 'paket.dependensi': 1, 'koreksi.pratinjau': 1, 'pesertaKode.pratinjau': 1, 'pesertaKode.arsip': 1, 'paket.ekstrak': 1, 'paket.ekstrakGambar': 1,
   'pembahasan.unduh': 1, 'materi.unduh': 1, 'materi.buka': 1, 'media.daftar': 1, 'pustaka.daftar': 1, 'berizin.pdfUji': 1, 'materisoal.daftar': 1, 'materisoal.cakupan': 1, 'materisoal.ekspor': 1, 'materisoal.analisis': 1
 };
@@ -1567,15 +1567,15 @@ function pulihkanSnapshot() {
 const NAMA_MENU_MAPEL = { BIN: 'B.Indonesia', MAT: 'Matematika', IPA: 'IPA' };
 
 const MENU = {
-  ADMIN: [['dasbor', 'Dasbor', 'home'], ['akun', 'Kelola Akun', 'users'], ['impor-siswa', 'Impor Siswa', 'upload'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['materi', 'Materi', 'book-open'], ['banner', 'Banner', 'megaphone'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['percobaan', 'Percobaan', 'list'], ['pengaturan', 'Pengaturan', 'settings'], ['audit', 'Log Audit', 'shield'], ['backup', 'Backup & Pulihkan', 'database']],
-  GURU: [['dasbor', 'Dasbor', 'home'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['materi', 'Materi', 'book-open'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['audit', 'Log Aktivitas', 'activity']],
+  ADMIN: [['dasbor', 'Dasbor', 'home'], ['akun', 'Kelola Akun', 'users'], ['impor-siswa', 'Impor Siswa', 'upload'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['materi', 'Materi', 'book-open'], ['banner', 'Banner', 'megaphone'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['capaian-materi', 'Capaian Materi', 'target'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['percobaan', 'Percobaan', 'list'], ['pengaturan', 'Pengaturan', 'settings'], ['audit', 'Log Audit', 'shield'], ['backup', 'Backup & Pulihkan', 'database']],
+  GURU: [['dasbor', 'Dasbor', 'home'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['materi', 'Materi', 'book-open'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['capaian-materi', 'Capaian Materi', 'target'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['audit', 'Log Aktivitas', 'activity']],
   SISWA: [['dasbor', 'Beranda', 'home']].concat(MAPEL_URUT.map(function (k) {
     return ['katalog', 'Latihan soal ' + NAMA_MENU_MAPEL[k], IKON_MAPEL[k], { mapel: k }];
-  }), [['materi', 'Materi', 'file-text'], ['riwayat', 'Riwayat', 'clock']])
+  }), [['materi-saya', 'Materi Saya', 'target'], ['materi', 'Materi', 'file-text'], ['riwayat', 'Riwayat', 'clock']])
 };
 const JUDUL_HALAMAN = {
   beranda: 'Beranda', masuk: 'Masuk', token: 'Ujian dengan kode', wajib: 'Lengkapi akun Anda', dasbor: 'Dasbor', profil: 'Profil Saya', akun: 'Kelola Akun', 'impor-siswa': 'Impor Siswa',
-  paket: 'Paket Soal', 'materi-soal': 'Materi Soal', 'paket-edit': 'Susun Paket', katalog: 'Latihan soal', materi: 'Materi', banner: 'Banner beranda', percobaan: 'Percobaan', pantau: 'Pantauan Ujian', perkembangan: 'Perkembangan Siswa', 'peringkat-siswa': 'Peringkat Siswa', 'hasil-nilai': 'Hasil & Nilai', analisis: 'Analisis Soal', riwayat: 'Riwayat', hasil: 'Hasil ujian', 'hasil-token': 'Hasil ujian', ujian: 'Ujian',
+  paket: 'Paket Soal', 'materi-soal': 'Materi Soal', 'paket-edit': 'Susun Paket', katalog: 'Latihan soal', materi: 'Materi', banner: 'Banner beranda', percobaan: 'Percobaan', pantau: 'Pantauan Ujian', perkembangan: 'Perkembangan Siswa', 'capaian-materi': 'Capaian Materi', 'materi-saya': 'Materi Saya', 'peringkat-siswa': 'Peringkat Siswa', 'hasil-nilai': 'Hasil & Nilai', analisis: 'Analisis Soal', riwayat: 'Riwayat', hasil: 'Hasil ujian', 'hasil-token': 'Hasil ujian', ujian: 'Ujian',
   pengaturan: 'Pengaturan', audit: 'Log Audit', backup: 'Backup & Pulihkan'
 };
 
@@ -1603,6 +1603,8 @@ const HALAMAN = {
   pantau: { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderPantau(p, c); } },
   perkembangan: { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderPerkembangan(p, c); } },
   'peringkat-siswa': { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderPeringkatSiswa(p, c); } },
+  'capaian-materi': { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderCapaianMateri(p, c); } },
+  'materi-saya': { peran: [PERAN.SISWA], render: function (p, c) { renderMateriSaya(p, c); } },
   wajib: { tanpaRangka: true, render: function (p, c) { renderWajib(p, c); } },
   dasbor: { render: function (p, c) { renderDasbor(p, c); } },
   profil: { render: function (p, c) { renderProfil(p, c); } },
@@ -2609,7 +2611,7 @@ function kartuKapasitasDrive(d, b) {
         ${batangPersen(d.persen, d.tingkat)}
         <p class="kap-angka" data-uji="kap-angka">${dsUkuran(d.terpakai)} dari ${dsUkuran(d.batas)} terpakai</p>
         <p class="bantu">Angka ini kuota seluruh akun Google pemilik aplikasi (Drive, Gmail, Foto), bukan hanya berkas aplikasi ini.</p>`
-      : h`<div class="peringatan peringatan-info" data-uji="kap-drive-tidak-ada">${ikon('info')}<div><p><strong>Kuota Drive tidak dapat dibaca.</strong> Google tidak memberikan angka kuota kepada aplikasi saat ini. Periksa langsung di pengaturan penyimpanan akun Google pemilik aplikasi.</p></div></div>`}
+      : h`<div class="peringatan" data-uji="kap-drive-tidak-ada">${ikon('info')}<div><p><strong>Kuota Drive tidak dapat dibaca.</strong> Google tidak memberikan angka kuota kepada aplikasi saat ini. Periksa langsung di pengaturan penyimpanan akun Google pemilik aplikasi.</p></div></div>`}
     <div class="kap-berkas jarak-atas" data-uji="kap-berkas"><strong>Berkas aplikasi:</strong> ${formatAngka(b.jumlah)} berkas, ${dsUkuran(b.ukuran)}
       <span class="bantu">Gambar soal dan banner ${formatAngka(b.rincian.media.n)} (${dsUkuran(b.rincian.media.ukuran)}) · pembahasan ${formatAngka(b.rincian.pembahasan.n)} (${dsUkuran(b.rincian.pembahasan.ukuran)}) · materi ${formatAngka(b.rincian.materi.n)} (${dsUkuran(b.rincian.materi.ukuran)}).</span></div>
   </section>`;
@@ -4440,9 +4442,9 @@ function kartuMapel(m, diRiwayat) {
     isi = h`<div class="kosong kosong-kecil" data-uji="bs-kosong"><p>Belum ada pengerjaan ${m.nama}. Grafik perkembangan akan muncul setelah Anda menyelesaikan satu paket.</p>
       <button type="button" class="tombol tombol-garis" data-aksi="katalog-mapel" data-mapel="${kode}">${ikon('package')}<span>Cari paket ${m.nama}</span></button></div>`;
   } else if (!m.seri.length) {
-    isi = h`<div class="peringatan peringatan-info" data-uji="bs-tersembunyi">${ikon('info')}<div><p>${formatAngka(m.selesai)} pengerjaan ${m.nama} sudah selesai, tetapi nilainya tidak ditampilkan karena diatur oleh guru.</p></div></div>`;
+    isi = h`<div class="peringatan" data-uji="bs-tersembunyi">${ikon('info')}<div><p>${formatAngka(m.selesai)} pengerjaan ${m.nama} sudah selesai, tetapi nilainya tidak ditampilkan karena diatur oleh guru.</p></div></div>`;
   } else if (!seriTryOut(m).length) {
-    isi = h`<div class="peringatan peringatan-info" data-uji="bs-tanpa-to">${ikon('info')}<div><p>Belum ada Try Out Utama ${m.nama} yang dikerjakan. Grafik perkembangan hanya menampilkan Try Out Utama.</p>
+    isi = h`<div class="peringatan" data-uji="bs-tanpa-to">${ikon('info')}<div><p>Belum ada Try Out Utama ${m.nama} yang dikerjakan. Grafik perkembangan hanya menampilkan Try Out Utama.</p>
       <button type="button" class="tombol tombol-garis jarak-atas-kecil" data-aksi="katalog-mapel" data-mapel="${kode}">${ikon('package')}<span>Cari Try Out ${m.nama}</span></button></div></div>`;
   } else {
     const to = seriTryOut(m), t = to[to.length - 1];
@@ -8594,7 +8596,7 @@ AKSI['berizin-uji'] = function () {
   let jalan = false;
   const api = modal({
     judul: 'Uji kirim dan unduh PDF', lebar: true,
-    badan: h`<div class="peringatan peringatan-info" role="note">${ikon('info')}<div><p>Uji ini mengirim data uji sebesar 1, 5, dan 10 MB dari peramban ini ke server dan sebaliknya, lalu memeriksa apakah sampai utuh dan berapa lama. Jalankan dari <strong>alamat Blogger tempat siswa memakai aplikasi</strong>, bukan dari editor Apps Script. Tidak ada data yang disimpan.</p>
+    badan: h`<div class="peringatan" role="note">${ikon('info')}<div><p>Uji ini mengirim data uji sebesar 1, 5, dan 10 MB dari peramban ini ke server dan sebaliknya, lalu memeriksa apakah sampai utuh dan berapa lama. Jalankan dari <strong>alamat Blogger tempat siswa memakai aplikasi</strong>, bukan dari editor Apps Script. Tidak ada data yang disimpan.</p>
         <p>Satu uji ini hanya mengukur <strong>satu pengguna</strong>. Perilaku saat puluhan siswa mengunduh bersamaan belum terukur oleh uji ini.</p></div></div>
       <ul class="pb-uji jarak-atas" role="list">${ukuran.map(function (mb) {
         return h`<li class="pb-uji-baris"><strong class="angka">${mb} MB</strong>
@@ -13378,7 +13380,7 @@ AKSI['media-diagnosa'] = function (b) {
     let hasil = {};
     const api = modal({
       judul: 'Uji tampil gambar', lebar: true,
-      badan: h`<div class="peringatan peringatan-info" role="note">${ikon('info')}<div><p>Uji ini memeriksa apakah gambar benar-benar tampil di <strong>halaman yang sedang Anda buka</strong>. Agar hasilnya mewakili siswa, buka aplikasi dari alamat Blogger yang dipakai siswa, <strong>di jendela penyamaran (incognito) tanpa masuk ke akun Google</strong>. Akun Google Anda sendiri bisa melihat berkas Anda walau tautannya tidak publik, sehingga hasilnya menyesatkan.</p></div></div>
+      badan: h`<div class="peringatan" role="note">${ikon('info')}<div><p>Uji ini memeriksa apakah gambar benar-benar tampil di <strong>halaman yang sedang Anda buka</strong>. Agar hasilnya mewakili siswa, buka aplikasi dari alamat Blogger yang dipakai siswa, <strong>di jendela penyamaran (incognito) tanpa masuk ke akun Google</strong>. Akun Google Anda sendiri bisa melihat berkas Anda walau tautannya tidak publik, sehingga hasilnya menyesatkan.</p></div></div>
         <fieldset class="isian fieldset-polos jarak-atas"><legend class="label">Pola alamat gambar</legend>
           <ul class="md-uji" role="list">${d.kandidat.map(function (k) {
             return h`<li class="md-baris"><label class="md-pilih"><input type="radio" name="md-pola" value="${k.pola}"${k.pola === d.polaSaatIni ? mentah(' checked') : ''}> <span>${POLA_NAMA[k.pola] || k.pola}${k.pola === d.polaSaatIni ? ' — dipakai sekarang' : ''}</span></label>
@@ -13953,6 +13955,232 @@ function mulai() {
     selesaiPetunjuk();
     if (!sebelum) navigateTo('beranda', {}, { tanpaRiwayat: true });
   });
+}
+
+// ════════════════════════════════════════════════════════════
+// T13.0: Capaian Materi (guru) dan Materi Saya (siswa)
+// ════════════════════════════════════════════════════════════
+const CPM_LABEL = {
+  baik: { teks: 'Baik', kelas: 'lencana-sukses', ikon: 'check-circle' },
+  cukup: { teks: 'Cukup', kelas: 'lencana-peringatan', ikon: 'activity' },
+  perlu: { teks: 'Perlu belajar', kelas: 'lencana-bahaya', ikon: 'alert-circle' },
+  belum: { teks: 'Data belum cukup', kelas: 'lencana-info', ikon: 'clock' }
+};
+const cpmSt = { mapel: 'MAT', sekolah: '', kelas: '', paket: '', urut: 'daftar', data: null, opsiSiap: false, materi: '', siswa: '', seq: 0, seqSiswa: 0 };
+
+function cpmPersen(p) { return p === null || p === undefined ? '—' : (p % 1 === 0 ? formatAngka(p, 0) : formatAngka(p, 1)) + '%'; }
+function cpmLebar(p) { return p === null || p === undefined ? 0 : Math.max(0, Math.min(100, Math.round(p))); }
+function cpmLencana(label) {
+  const l = CPM_LABEL[label] || CPM_LABEL.belum;
+  return h`<span class="lencana ${l.kelas}">${ikon(l.ikon, 'ikon-sm')} ${l.teks}</span>`;
+}
+function cpmPesanKaki(r, sendiri) {
+  const baris = [];
+  if (r.dipotong) baris.push('Pengerjaan terlalu banyak: hanya ' + formatAngka(r.batas) + ' yang dibaca. Persempit dengan sekolah, kelas, atau paket.');
+  if (sendiri && r.tidakDihitung > 0) baris.push('Hasil ' + formatAngka(r.tidakDihitung) + ' paket tidak ikut dihitung karena rincian jawabannya tidak ditampilkan.');
+  if (r.soalTanpaMateri > 0) baris.push(formatAngka(r.soalTanpaMateri) + ' soal belum ditandai materinya, jadi belum dihitung.');
+  if (!sendiri && r.soalUsulan > 0) baris.push(formatAngka(r.soalUsulan) + ' soal bermateri masih berstatus usulan (belum diperiksa guru).');
+  if (r.tanpaRincian > 0) baris.push(formatAngka(r.tanpaRincian) + ' pengerjaan lama tidak punya rincian jawaban sehingga tidak ikut dihitung.');
+  return baris;
+}
+
+// ── Guru: per kelas ──────────────────────────────────────
+
+function renderCapaianMateri(p, c) {
+  cpmSt.sekolah = ''; cpmSt.kelas = ''; cpmSt.paket = ''; cpmSt.urut = 'daftar'; cpmSt.data = null; cpmSt.opsiSiap = false; cpmSt.materi = ''; cpmSt.siswa = '';
+  const terkunci = S.pengguna.peran === PERAN.GURU && !S.pengguna.guruTamu;
+  pasang(c.wadah, h`
+    ${kepalaHalaman('Capaian Materi', (terkunci ? 'Ketercapaian materi siswa ' + S.pengguna.sekolah : 'Ketercapaian materi siswa') + ' dari paket Try Out Utama. Pilih materi untuk melihat siswa yang perlu dibantu.')}
+    <div class="cpm-saring" role="search" data-uji="cpm-saring">
+      <div class="isian"><label for="cpm-mapel">Mata pelajaran</label><select class="kontrol" id="cpm-mapel" data-masuk="cpm-saring" data-uji="cpm-mapel">${MAPEL_URUT.map(function (k) { return h`<option value="${k}"${k === cpmSt.mapel ? mentah(' selected') : ''}>${MAPEL[k]}</option>`; })}</select></div>
+      <div class="isian"><label for="cpm-sekolah">Sekolah</label><select class="kontrol" id="cpm-sekolah" data-masuk="cpm-saring" data-uji="cpm-sekolah"><option value="">${terkunci ? 'Sekolah Anda' : 'Semua sekolah'}</option></select></div>
+      <div class="isian"><label for="cpm-kelas">Kelas</label><select class="kontrol" id="cpm-kelas" data-masuk="cpm-saring" data-uji="cpm-kelas"><option value="">Semua kelas</option></select></div>
+      <div class="isian"><label for="cpm-paket">Paket</label><select class="kontrol" id="cpm-paket" data-masuk="cpm-saring" data-uji="cpm-paket"><option value="">Semua paket Try Out</option></select></div>
+      <div class="isian"><label for="cpm-urut">Urutan materi</label><select class="kontrol" id="cpm-urut" data-masuk="cpm-urut" data-uji="cpm-urut"><option value="daftar">Menurut daftar materi</option><option value="lemah">Terlemah dulu</option></select></div>
+    </div>
+    <div id="cpm-isi" aria-live="polite" data-uji="cpm-isi"><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Menghitung capaian…</span></div></div>`);
+  fokusJudul();
+  cpmMuatKelas(c);
+}
+
+function cpmIsiOpsi(id, daftar, nilai, nama) {
+  const sel = el('#' + id); if (!sel) return;
+  const pertama = sel.options[0];
+  while (sel.options.length > 1) sel.remove(1);
+  daftar.forEach(function (x) {
+    const o = document.createElement('option');
+    o.value = nama ? x.id : x; o.textContent = nama ? x.nama : x;
+    if (o.value === nilai) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.options[0] = pertama;
+  if (!nilai) sel.selectedIndex = 0;
+}
+
+function cpmMuatKelas(c) {
+  const seq = ++cpmSt.seq;
+  const kotak = el('#cpm-isi');
+  if (kotak) pasang(kotak, h`<div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Menghitung capaian…</span></div>`);
+  return panggil('capaian.kelas', { mapel: cpmSt.mapel, sekolah: cpmSt.sekolah, kelas: cpmSt.kelas, id_paket: cpmSt.paket }, { ulang: true }).then(function (d) {
+    if (seq !== cpmSt.seq || (c && !c.ok()) || !el('#cpm-isi')) return;
+    cpmSt.data = d; cpmSt.materi = ''; cpmSt.siswa = '';
+    if (!cpmSt.opsiSiap) { cpmSt.opsiSiap = true; cpmIsiOpsi('cpm-sekolah', d.opsi.sekolah, cpmSt.sekolah); cpmIsiOpsi('cpm-kelas', d.opsi.kelas, cpmSt.kelas); }
+    cpmIsiOpsi('cpm-paket', d.opsi.paket, cpmSt.paket, true);
+    cpmGambarKelas();
+  }).catch(function (e) {
+    if (seq !== cpmSt.seq || (c && !c.ok())) return;
+    tampilkanGalatMuat(el('#cpm-isi'), e, true);
+  });
+}
+
+MASUKAN['cpm-saring'] = function (sel) {
+  const mp = el('#cpm-mapel'), sk = el('#cpm-sekolah'), kl = el('#cpm-kelas'), pk = el('#cpm-paket');
+  if (!mp || !sk || !kl || !pk) return;
+  if (sel === mp && mp.value !== cpmSt.mapel) pk.value = '';
+  cpmSt.mapel = mp.value; cpmSt.sekolah = sk.value; cpmSt.kelas = kl.value; cpmSt.paket = pk.value;
+  cpmMuatKelas();
+};
+MASUKAN['cpm-urut'] = function (sel) { cpmSt.urut = sel.value === 'lemah' ? 'lemah' : 'daftar'; if (cpmSt.data) cpmGambarDaftarMateri(); };
+
+function cpmUrutLemah(a, b) {
+  const an = a.persen === null, bn = b.persen === null;
+  if (an !== bn) return an ? 1 : -1;
+  if (!an && a.persen !== b.persen) return a.persen - b.persen;
+  return b.n - a.n;
+}
+
+function cpmBarisMateri(m) {
+  const jml = formatAngka(m.soal) + ' soal · ' + formatAngka(m.nSiswa) + ' siswa';
+  const isi = h`<span class="cpm-nama">${m.nama}</span><span class="cpm-angka">${cpmPersen(m.persen)}</span>
+    <span class="cpm-bar" aria-hidden="true"><span style="width:${cpmLebar(m.persen)}%"></span></span>
+    <span class="cpm-sub">${cpmLencana(m.label)} <span>${jml}${m.aktif ? '' : ' · materi nonaktif'}</span></span>`;
+  return h`<li><button type="button" class="cpm-baris cpm-${m.label}" data-aksi="cpm-materi" data-kode="${m.kode}"${m.kode === cpmSt.materi ? mentah(' aria-current="true"') : ''} data-uji="cpm-materi" aria-label="${m.nama}: ${m.persen === null ? 'data belum cukup' : cpmPersen(m.persen)}, ${CPM_LABEL[m.label].teks}">${isi}</button></li>`;
+}
+
+function cpmGambarKelas() {
+  const d = cpmSt.data, kotak = el('#cpm-isi'); if (!kotak) return;
+  const r = d.ringkas, a = d.aturan;
+  const kaki = cpmPesanKaki(r, false);
+  pasang(kotak, h`
+    <p class="cpm-ringkas mtr-ringkas" data-uji="cpm-ringkas"><strong>${formatAngka(r.siswaBerdata)}</strong> dari ${formatAngka(r.siswaTerdaftar)} siswa sudah punya data · ${formatAngka(r.percobaan)} pengerjaan · ${formatAngka(r.soalBermateri)} soal bermateri dihitung.
+      <br><span class="teks-redam">Baik ${formatAngka(a.ambangBaik)}% ke atas · Cukup ${formatAngka(a.ambangCukup)}–${formatAngka(a.ambangBaik - 1)}% · Perlu belajar di bawah ${formatAngka(a.ambangCukup)}%. Persen siswa baru tampil bila ia sudah mengerjakan minimal ${formatAngka(a.minSoal)} soal pada materi itu.</span></p>
+    ${kaki.length ? h`<div class="peringatan" role="status" data-uji="cpm-kaki">${ikon('info')}<div>${kaki.map(function (t) { return h`<p>${t}</p>`; })}</div></div>` : ''}
+    ${r.siswaBerdata === 0 ? h`<div class="kosong" data-uji="cpm-kosong"><span class="ikon-bulat">${ikon('bar-chart')}</span><h3>Belum ada data capaian</h3><p>Data muncul setelah siswa menyelesaikan paket Try Out Utama ${MAPEL[d.mapel]} yang soal-soalnya sudah ditandai materi. Tandai soal lewat menu Materi Soal.</p></div>` : h`
+    <div class="cpm-kisi">
+      <section aria-labelledby="cpm-daftar-j"><h3 class="judul-bagian" id="cpm-daftar-j">Materi ${MAPEL[d.mapel]}</h3><div id="cpm-daftar" data-uji="cpm-daftar"></div></section>
+      <section aria-labelledby="cpm-detail-j" id="cpm-detail" data-uji="cpm-detail"><h3 class="judul-bagian" id="cpm-detail-j">Rincian materi</h3>
+        <div class="kosong kosong-kecil"><p>Pilih sebuah materi untuk melihat sebaran dan siswa yang perlu dibantu.</p></div></section>
+    </div>`}`);
+  if (r.siswaBerdata > 0) cpmGambarDaftarMateri();
+}
+
+function cpmGambarDaftarMateri() {
+  const d = cpmSt.data, wadah = el('#cpm-daftar'); if (!wadah) return;
+  const ada = d.materi.filter(function (m) { return m.n > 0; }), kosong = d.materi.filter(function (m) { return m.n === 0; });
+  const kaki = kosong.length ? h`<details class="cpm-tanpa-data-daftar" data-uji="cpm-tanpa-data"><summary>${formatAngka(kosong.length)} materi belum ada datanya</summary><ul class="cpm-nama-saja">${kosong.map(function (m) { return h`<li>${m.nama}</li>`; })}</ul></details>` : '';
+  if (cpmSt.urut === 'lemah') {
+    const l = ada.slice().sort(cpmUrutLemah);
+    pasang(wadah, h`<ul class="cpm-daftar">${l.map(cpmBarisMateri)}</ul>${kaki}`);
+    return;
+  }
+  const kel = [], per = {};
+  ada.forEach(function (m) { const k = m.kelompok || 'Lainnya'; if (!per[k]) { per[k] = []; kel.push(k); } per[k].push(m); });
+  pasang(wadah, h`${kel.map(function (k) { return h`<h4 class="mtr-kelompok">${k}</h4><ul class="cpm-daftar">${per[k].map(cpmBarisMateri)}</ul>`; })}${kaki}`);
+}
+
+AKSI['cpm-materi'] = function (b) {
+  const kode = b.getAttribute('data-kode');
+  cpmSt.materi = kode; cpmSt.siswa = '';
+  semua('.cpm-baris[data-kode]').forEach(function (x) { if (x.getAttribute('data-kode') === kode) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  const d = cpmSt.data, m = d.materi.filter(function (x) { return x.kode === kode; })[0];
+  const wadah = el('#cpm-detail'); if (!m || !wadah) return;
+  const s = m.sebaran, a = d.aturan;
+  let daftar;
+  if (d.matriks === null) {
+    daftar = h`<p class="bantu" data-uji="cpm-terlalu-banyak">Siswa terlalu banyak untuk ditelusuri satu per satu. Persempit dengan sekolah atau kelas.</p>`;
+  } else {
+    const l = d.matriks.filter(function (x) { return x.m[kode]; }).map(function (x) { return { id: x.id, nama: x.nama, kelas: x.kelas, persen: x.m[kode][0], n: x.m[kode][1] }; })
+      .sort(function (p, q) { const pn = p.persen === null, qn = q.persen === null; if (pn !== qn) return pn ? 1 : -1; if (!pn && p.persen !== q.persen) return p.persen - q.persen; return p.nama < q.nama ? -1 : (p.nama > q.nama ? 1 : 0); });
+    daftar = h`<h4 class="mtr-kelompok">Siswa, dari yang terlemah</h4><ul class="cpm-daftar" data-uji="cpm-siswa-daftar">${l.map(function (x) {
+      const lb = CapaianMateriLabel(x.persen, x.n, a);
+      return h`<li><button type="button" class="cpm-baris cpm-${lb}" data-aksi="cpm-siswa" data-id="${x.id}" data-uji="cpm-siswa">
+        <span class="cpm-nama">${x.nama}</span><span class="cpm-angka">${cpmPersen(x.persen)}</span>
+        <span class="cpm-bar" aria-hidden="true"><span style="width:${cpmLebar(x.persen)}%"></span></span>
+        <span class="cpm-sub">${cpmLencana(lb)} <span>${[x.kelas, formatAngka(x.n) + ' soal'].filter(Boolean).join(' · ')}</span></span></button></li>`;
+    })}</ul>`;
+  }
+  pasang(wadah, h`<h3 class="judul-bagian" id="cpm-detail-j" tabindex="-1">${m.nama}</h3>
+    <p class="bantu">${m.kelompok}${m.n ? ' · rerata kelas ' + cpmPersen(m.persen) : ''}</p>
+    <div class="cpm-sebaran" data-uji="cpm-sebaran">${['baik', 'cukup', 'perlu', 'belum'].map(function (k) { return h`<span class="cpm-chip">${cpmLencana(k)} <strong>${formatAngka(s[k])}</strong> siswa</span>`; })}</div>
+    ${daftar}
+    <div id="cpm-siswa" data-uji="cpm-siswa-detail" aria-live="polite"></div>`);
+  try { const j = el('#cpm-detail-j'); if (j) { if (window.matchMedia && window.matchMedia('(max-width: 1099px)').matches && j.scrollIntoView) j.scrollIntoView(); j.focus({ preventScroll: true }); } } catch (e) { /* abaikan */ }
+};
+
+function CapaianMateriLabel(persen, n, a) {
+  if (persen === null || n < a.minSoal) return 'belum';
+  if (persen >= a.ambangBaik) return 'baik';
+  if (persen >= a.ambangCukup) return 'cukup';
+  return 'perlu';
+}
+
+AKSI['cpm-siswa'] = function (b) {
+  const id = b.getAttribute('data-id');
+  cpmSt.siswa = id;
+  semua('.cpm-baris[data-id]').forEach(function (x) { if (x.getAttribute('data-id') === id) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  const wadah = el('#cpm-siswa'); if (!wadah) return;
+  const seq = ++cpmSt.seqSiswa;
+  pasang(wadah, h`<hr class="pemisah"><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat capaian siswa…</span></div>`);
+  panggil('capaian.siswa', { id: id }, { ulang: true }).then(function (d) {
+    if (seq !== cpmSt.seqSiswa || !el('#cpm-siswa')) return;
+    pasang(el('#cpm-siswa'), h`<hr class="pemisah"><h4 class="judul-bagian" id="cpm-siswa-j" tabindex="-1">${d.siswa.nama}</h4>
+      <p class="bantu">${[d.siswa.sekolah, d.siswa.kelas].filter(Boolean).join(' · ') || 'Sekolah belum diisi'} · semua mata pelajaran</p>${cpmHtmlLapor(d, false)}`);
+    try { const j = el('#cpm-siswa-j'); if (j) { if (j.scrollIntoView) j.scrollIntoView({ block: 'nearest' }); j.focus({ preventScroll: true }); } } catch (e) { /* abaikan */ }
+  }).catch(function (e) { if (seq === cpmSt.seqSiswa && el('#cpm-siswa')) tampilkanGalatMuat(el('#cpm-siswa'), e, false); });
+};
+
+// ── Laporan satu akun (dipakai guru dan siswa) ───────────
+
+function cpmHtmlLapor(d, sendiri) {
+  const mapel = d.mapel.filter(function (m) { return m.materi.length > 0; });
+  const kaki = cpmPesanKaki(d.ringkas, sendiri);
+  const catatan = kaki.length ? h`<div class="peringatan" role="status" data-uji="cpm-lapor-kaki">${ikon('info')}<div>${kaki.map(function (t) { return h`<p>${t}</p>`; })}</div></div>` : '';
+  if (!mapel.length) {
+    return h`${catatan}<div class="kosong kosong-kecil" data-uji="cpm-lapor-kosong"><p>${sendiri ? 'Belum ada data materi. Kerjakan paket Try Out; materi muncul setelah soal-soalnya ditandai materinya oleh guru.' : 'Belum ada data materi untuk siswa ini.'}</p></div>`;
+  }
+  return h`${catatan}${mapel.map(function (m) {
+    const r = m.ringkas;
+    return h`<section class="cpm-mapel" aria-label="${m.nama}" data-uji="cpm-mapel-${m.kode}"><h4 class="mtr-kelompok">${m.nama} <span class="teks-redam">· ${formatAngka(m.paket)} paket</span></h4>
+      <p class="cpm-sebaran">${['baik', 'cukup', 'perlu', 'belum'].filter(function (k) { return r[k] > 0; }).map(function (k) { return h`<span class="cpm-chip">${cpmLencana(k)} <strong>${formatAngka(r[k])}</strong> materi</span>`; })}</p>
+      <ul class="cpm-daftar">${m.materi.map(function (x) {
+        return h`<li><div class="cpm-baris cpm-${x.label}" data-uji="cpm-lapor-materi"><span class="cpm-nama">${x.nama}</span><span class="cpm-angka">${cpmPersen(x.persen)}</span>
+          <span class="cpm-bar" aria-hidden="true"><span style="width:${cpmLebar(x.persen)}%"></span></span>
+          <span class="cpm-sub">${cpmLencana(x.label)} <span>${formatAngka(x.n)} soal dikerjakan${x.persen === null ? ' (belum cukup untuk persen)' : ''}</span></span></div></li>`;
+      })}</ul></section>`;
+  })}`;
+}
+
+// ── Siswa: Materi Saya ───────────────────────────────────
+
+function renderMateriSaya(p, c) {
+  pasang(c.wadah, h`
+    ${kepalaHalaman('Materi Saya', 'Lihat materi mana yang sudah bagus dan mana yang perlu kamu pelajari lagi.')}
+    <div id="cps-isi" aria-live="polite" data-uji="cps-isi"><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat materimu…</span></div></div>`);
+  fokusJudul();
+  panggil('capaian.saya', {}, { ulang: true }).then(function (d) {
+    if (!c.ok() || !el('#cps-isi')) return;
+    const a = d.aturan;
+    const semuaMateri = [];
+    d.mapel.forEach(function (m) { m.materi.forEach(function (x) { if (x.persen !== null) semuaMateri.push({ nama: x.nama, mapel: m.nama, persen: x.persen, label: x.label }); }); });
+    semuaMateri.sort(function (x, y) { return x.persen - y.persen; });
+    const prioritas = semuaMateri.filter(function (x) { return x.label !== 'baik'; }).slice(0, 3);
+    pasang(el('#cps-isi'), h`
+      ${semuaMateri.length ? (prioritas.length ? h`<section class="kartu jarak-bawah" aria-labelledby="cps-mulai-j" data-uji="cps-prioritas"><div class="kartu-judul"><span class="ikon-bulat">${ikon('target')}</span><h3 id="cps-mulai-j">Mulai belajar dari sini</h3></div>
+          <ul class="cpm-daftar">${prioritas.map(function (x) { return h`<li><div class="cpm-baris cpm-${x.label}" data-uji="cps-prioritas-butir"><span class="cpm-nama">${x.nama}</span><span class="cpm-angka">${cpmPersen(x.persen)}</span><span class="cpm-bar" aria-hidden="true"><span style="width:${cpmLebar(x.persen)}%"></span></span><span class="cpm-sub">${cpmLencana(x.label)} <span>${x.mapel}</span></span></div></li>`; })}</ul></section>`
+        : h`<div class="peringatan peringatan-sukses" role="status" data-uji="cps-semua-baik">${ikon('check-circle')}<div><p>Semua materi yang sudah tercatat sudah bagus. Teruskan, dan coba paket Try Out berikutnya.</p></div></div>`) : ''}
+      <p class="cpm-ringkas mtr-ringkas" data-uji="cps-aturan">Materi dihitung dari soal Try Out yang rincian jawabannya bisa kamu lihat. Persen tampil bila kamu sudah mengerjakan minimal ${formatAngka(a.minSoal)} soal pada materi itu. Baik: ${formatAngka(a.ambangBaik)}% ke atas · Cukup: ${formatAngka(a.ambangCukup)}–${formatAngka(a.ambangBaik - 1)}% · Perlu belajar: di bawah ${formatAngka(a.ambangCukup)}%.</p>
+      ${cpmHtmlLapor(d, true)}`);
+  }).catch(function (e) { if (c.ok()) tampilkanGalatMuat(el('#cps-isi'), e, true); });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mulai); else mulai();
