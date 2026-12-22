@@ -2080,3 +2080,15 @@ button.cpm-baris:hover { border-color: var(--border-strong); }
 .cpm-chip { display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; }
 .cpm-mapel { margin-bottom: 1rem; }
 @media (prefers-reduced-motion: no-preference) { .cpm-bar > span { transition: width .6s ease-out; } }
+
+/* T14.0: latihan per materi */
+.ltm-daftar { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.ltm-baris { display: grid; gap: .375rem; padding: .75rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.ltm-judul { font-size: .9375rem; overflow-wrap: anywhere; }
+.ltm-info { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; font-size: .8125rem; color: var(--text-muted); }
+.ltm-info:empty { display: none; }
+.ltm-aksi { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.ltm-lain { margin-top: .75rem; font-size: .875rem; }
+.ltm-lain summary { cursor: pointer; color: var(--text-muted); padding: .375rem 0; }
+.cpm-latih { margin-left: auto; }
+#ltm-isi { margin-top: .75rem; }
