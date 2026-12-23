@@ -2054,7 +2054,12 @@ tr[data-koneksi="lambat"] td:first-child { box-shadow: inset 4px 0 0 var(--warn-
 .cpm-saring .isian { flex: 1 1 9rem; min-width: 0; }
 .cpm-ringkas { margin: 0 0 1rem; }
 .cpm-kisi { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 1100px) { .cpm-kisi { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+@media (min-width: 1100px) {
+  .cpm-kisi { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  /* Dua panel dengan gulir sendiri-sendiri: menggulir daftar siswa tidak menggeser daftar materi (dan sebaliknya).
+     Tinggi panel dihitung skrip (--cpm-tinggi) agar pas di layar; cadangannya mengikuti tinggi jendela. */
+  .cpm-kisi > section { position: sticky; top: calc(64px + .75rem); max-height: var(--cpm-tinggi, calc(100dvh - 9rem)); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; padding-right: .25rem; }
+}
 .cpm-daftar { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .375rem; }
 .cpm-baris { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; align-items: center; width: 100%; text-align: left; padding: .625rem .75rem; border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; box-sizing: border-box; }
 button.cpm-baris { cursor: pointer; }

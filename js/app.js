@@ -1567,15 +1567,15 @@ function pulihkanSnapshot() {
 const NAMA_MENU_MAPEL = { BIN: 'B.Indonesia', MAT: 'Matematika', IPA: 'IPA' };
 
 const MENU = {
-  ADMIN: [['dasbor', 'Dasbor', 'home'], ['akun', 'Kelola Akun', 'users'], ['impor-siswa', 'Impor Siswa', 'upload'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['materi', 'Materi', 'book-open'], ['banner', 'Banner', 'megaphone'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['capaian-materi', 'Capaian Materi', 'target'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['percobaan', 'Percobaan', 'list'], ['pengaturan', 'Pengaturan', 'settings'], ['audit', 'Log Audit', 'shield'], ['backup', 'Backup & Pulihkan', 'database']],
-  GURU: [['dasbor', 'Dasbor', 'home'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['materi', 'Materi', 'book-open'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['capaian-materi', 'Capaian Materi', 'target'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['audit', 'Log Aktivitas', 'activity']],
+  ADMIN: [['dasbor', 'Dasbor', 'home'], ['akun', 'Kelola Akun', 'users'], ['impor-siswa', 'Impor Siswa', 'upload'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['latihan-materi', 'Latihan Materi', 'layers'], ['materi', 'Materi', 'book-open'], ['banner', 'Banner', 'megaphone'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['capaian-materi', 'Capaian Materi', 'target'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['percobaan', 'Percobaan', 'list'], ['pengaturan', 'Pengaturan', 'settings'], ['audit', 'Log Audit', 'shield'], ['backup', 'Backup & Pulihkan', 'database']],
+  GURU: [['dasbor', 'Dasbor', 'home'], ['paket', 'Paket Soal', 'package'], ['materi-soal', 'Materi Soal', 'target'], ['latihan-materi', 'Latihan Materi', 'layers'], ['materi', 'Materi', 'book-open'], ['hasil-nilai', 'Hasil & Nilai', 'trophy'], ['perkembangan', 'Perkembangan Siswa', 'trending-up'], ['capaian-materi', 'Capaian Materi', 'target'], ['peringkat-siswa', 'Peringkat Siswa', 'award'], ['analisis', 'Analisis Soal', 'bar-chart'], ['pantau', 'Pantauan Ujian', 'eye'], ['audit', 'Log Aktivitas', 'activity']],
   SISWA: [['dasbor', 'Beranda', 'home']].concat(MAPEL_URUT.map(function (k) {
     return ['katalog', 'Latihan soal ' + NAMA_MENU_MAPEL[k], IKON_MAPEL[k], { mapel: k }];
   }), [['materi-saya', 'Materi Saya', 'target'], ['materi', 'Materi', 'file-text'], ['riwayat', 'Riwayat', 'clock']])
 };
 const JUDUL_HALAMAN = {
   beranda: 'Beranda', masuk: 'Masuk', token: 'Ujian dengan kode', wajib: 'Lengkapi akun Anda', dasbor: 'Dasbor', profil: 'Profil Saya', akun: 'Kelola Akun', 'impor-siswa': 'Impor Siswa',
-  paket: 'Paket Soal', 'materi-soal': 'Materi Soal', 'paket-edit': 'Susun Paket', katalog: 'Latihan soal', materi: 'Materi', banner: 'Banner beranda', percobaan: 'Percobaan', pantau: 'Pantauan Ujian', perkembangan: 'Perkembangan Siswa', 'capaian-materi': 'Capaian Materi', 'materi-saya': 'Materi Saya', 'peringkat-siswa': 'Peringkat Siswa', 'hasil-nilai': 'Hasil & Nilai', analisis: 'Analisis Soal', riwayat: 'Riwayat', hasil: 'Hasil ujian', 'hasil-token': 'Hasil ujian', ujian: 'Ujian',
+  paket: 'Paket Soal', 'materi-soal': 'Materi Soal', 'latihan-materi': 'Latihan Materi', 'paket-edit': 'Susun Paket', katalog: 'Latihan soal', materi: 'Materi', banner: 'Banner beranda', percobaan: 'Percobaan', pantau: 'Pantauan Ujian', perkembangan: 'Perkembangan Siswa', 'capaian-materi': 'Capaian Materi', 'materi-saya': 'Materi Saya', 'peringkat-siswa': 'Peringkat Siswa', 'hasil-nilai': 'Hasil & Nilai', analisis: 'Analisis Soal', riwayat: 'Riwayat', hasil: 'Hasil ujian', 'hasil-token': 'Hasil ujian', ujian: 'Ujian',
   pengaturan: 'Pengaturan', audit: 'Log Audit', backup: 'Backup & Pulihkan'
 };
 
@@ -1613,6 +1613,7 @@ const HALAMAN = {
   paket: { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderPaket(p, c); } },
   'paket-edit': { peran: [PERAN.ADMIN, PERAN.GURU], menu: 'paket', render: function (p, c) { renderPaketEdit(p, c); } },
   'materi-soal': { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderMateriSoal(p, c); } },
+  'latihan-materi': { peran: [PERAN.ADMIN, PERAN.GURU], render: function (p, c) { renderLatihanMateri(p, c); } },
   materi: { peran: [PERAN.ADMIN, PERAN.GURU, PERAN.SISWA], render: function (p, c) { if (S.pengguna.peran === PERAN.SISWA) renderMateriSiswa(p, c); else renderMateri(p, c); } },
   banner: { peran: [PERAN.ADMIN], render: function (p, c) { renderBannerAdmin(p, c); } },
   pengaturan: { peran: [PERAN.ADMIN], render: function (p, c) { renderPengaturan(p, c); } },
@@ -7569,7 +7570,8 @@ function formPaket(pk, kunci) {
     <div class="isian"><label for="pk-nama">Nama paket</label><input class="kontrol" id="pk-nama" name="nama" type="text" maxlength="120" required value="${v.nama}" placeholder="Contoh: Try Out Utama Matematika 1"></div>
     <div class="kelompok-isian">
       <div class="isian"><label for="pk-f-mapel">Mata pelajaran</label><select class="kontrol" id="pk-f-mapel" name="mapel" required${kunci.mapel ? mentah(' disabled') : ''}>${baru ? h`<option value="">Pilih…</option>` : ''}${MAPEL_URUT.map(function (k) { return h`<option value="${k}"${v.mapel === k ? mentah(' selected') : ''}>${MAPEL[k]}</option>`; })}</select>${kunci.mapel ? h`<p class="bantu">Terkunci karena paket sudah memuat soal atau percobaan.</p>` : ''}</div>
-      <div class="isian"><label for="pk-f-durasi">Durasi (menit)</label><input class="kontrol angka" id="pk-f-durasi" name="durasi_menit" type="number" inputmode="numeric" min="1" max="300" step="1" required value="${v.durasiMenit}"></div>
+      ${pk && pk.idMateri ? h`<div class="isian"><label for="pk-f-durasi">Durasi (menit)</label><input class="kontrol angka" id="pk-f-durasi" type="number" value="${v.durasiMenit}" disabled data-uji="pk-durasi-otomatis"><p class="bantu">Otomatis: jumlah soal × 3 menit.</p></div>`
+      : h`<div class="isian"><label for="pk-f-durasi">Durasi (menit)</label><input class="kontrol angka" id="pk-f-durasi" name="durasi_menit" type="number" inputmode="numeric" min="1" max="300" step="1" required value="${v.durasiMenit}"></div>`}
     </div>
     <fieldset class="isian fieldset-polos"><legend class="label">Kategori</legend><div class="segmen" role="radiogroup" aria-label="Kategori">
       ${['Try Out Utama', 'Latihan Materi'].map(function (k) { return h`<label>${ikon('check')}<input type="radio" name="kategori" value="${k}"${v.kategori === k ? mentah(' checked') : ''}${kunci.kategori ? mentah(' disabled') : ''}> ${k}</label>`; })}
@@ -7594,7 +7596,7 @@ AKSI['paket-ubah'] = function () {
   const pk = edSt.paket; if (!pk) return;
   modal({
     judul: 'Pengaturan paket', lebar: true,
-    badan: formPaket(pk, { mapel: edSt.soal.length > 0 || pk.jumlahPercobaan > 0, kategori: pk.jumlahPercobaan > 0 }),
+    badan: formPaket(pk, { mapel: edSt.soal.length > 0 || pk.jumlahPercobaan > 0 || !!pk.idMateri, kategori: pk.jumlahPercobaan > 0 || !!pk.idMateri }),
     aksi: [{ id: 'batal', label: 'Batal', gaya: 'diam' }, { id: 'simpan', label: 'Simpan', gaya: 'utama', tipe: 'submit', form: 'f-paket' }]
   });
 };
@@ -7605,8 +7607,10 @@ KIRIM['paket-simpan'] = function (form) {
   if (!v.nama || v.nama.length < 3) { galatIsian(form, 'nama', 'Nama paket minimal 3 karakter.'); return; }
   if (!id && !v.mapel) { galatIsian(form, 'mapel', 'Pilih mata pelajaran.'); return; }
   const dur = parseInt(v.durasi_menit, 10);
-  if (!(dur >= 1 && dur <= 300)) { galatIsian(form, 'durasi_menit', 'Durasi harus 1–300 menit.'); return; }
-  const data = { nama: v.nama, durasi_menit: dur, acak_soal: !!v.acak_soal, acak_opsi: !!v.acak_opsi, tampil_hasil: v.tampil_hasil, jalur_akses: v.jalur_akses };
+  const otomatis = v.durasi_menit === undefined;   // T15.0: paket latihan tidak mengirim durasi (dihitung dari jumlah soal)
+  if (!otomatis && !(dur >= 1 && dur <= 300)) { galatIsian(form, 'durasi_menit', 'Durasi harus 1–300 menit.'); return; }
+  const data = { nama: v.nama, acak_soal: !!v.acak_soal, acak_opsi: !!v.acak_opsi, tampil_hasil: v.tampil_hasil, jalur_akses: v.jalur_akses };
+  if (!otomatis) data.durasi_menit = dur;
   if (v.mapel) data.mapel = v.mapel;
   if (v.kategori) data.kategori = v.kategori;
   if (id) data.id = id;
@@ -7650,7 +7654,7 @@ function segarkanEditor() {
 
 function gambarPaketBacaSaja(wadah, pk, soal) {
   pasang(wadah, h`
-    <div class="remah"><button type="button" class="tombol tombol-polos" data-aksi="kembali" data-ke="paket">${ikon('chevron-left')}<span>Semua paket</span></button></div>
+    <div class="remah"><button type="button" class="tombol tombol-polos" data-aksi="kembali" data-ke="${pk.idMateri ? 'latihan-materi' : 'paket'}">${ikon('chevron-left')}<span>${pk.idMateri ? 'Latihan Materi' : 'Semua paket'}</span></button></div>
     ${kepalaHalaman(pk.nama, null)}
     <div class="baris-bungkus jarak-bawah">${lencanaStatus(pk.status)}<span class="lencana lencana-primer">${MAPEL[pk.mapel] || pk.mapel}</span><span class="lencana">${pk.kategori}</span>
       <span class="teks-redam">${formatAngka(pk.durasiMenit)} menit · ${formatAngka(soal.length)} soal · ${formatAngka(pk.jumlahPercobaan)} percobaan · oleh ${pk.namaPemilik}</span></div>
@@ -7681,8 +7685,8 @@ function gambarEditor() {
   else if (pk.status === 'Terbit') { aksiStatus.push(['Diarsipkan', 'Arsipkan', 'layers', 'tombol tombol-diam']); if (!adaPercobaan) aksiStatus.push(['Draf', 'Kembalikan ke Draf', 'rotate-ccw', 'tombol tombol-diam']); }
   else aksiStatus.push(['Draf', 'Kembalikan ke Draf', 'rotate-ccw', 'tombol']);
   pasang(wadah, h`
-    <div class="remah"><button type="button" class="tombol tombol-polos" data-aksi="kembali" data-ke="paket">${ikon('chevron-left')}<span>Semua paket</span></button></div>
-    ${kepalaHalaman(pk.nama, null, h`<button type="button" class="tombol tombol-diam" data-aksi="paket-duplikat" data-id="${pk.id}">${ikon('copy')}<span>Duplikat</span></button><button type="button" class="tombol tombol-diam" data-aksi="paket-ekstrak" data-id="${pk.id}" data-uji="pk-ekstrak">${ikon('download')}<span>Ekstrak ke Word</span></button><button type="button" class="tombol tombol-diam" data-aksi="paket-ubah">${ikon('settings')}<span>Pengaturan</span></button>`)}
+    <div class="remah"><button type="button" class="tombol tombol-polos" data-aksi="kembali" data-ke="${pk.idMateri ? 'latihan-materi' : 'paket'}">${ikon('chevron-left')}<span>${pk.idMateri ? 'Latihan Materi' : 'Semua paket'}</span></button></div>
+    ${kepalaHalaman(pk.nama, null, h`${pk.idMateri ? '' : h`<button type="button" class="tombol tombol-diam" data-aksi="paket-duplikat" data-id="${pk.id}">${ikon('copy')}<span>Duplikat</span></button>`}<button type="button" class="tombol tombol-diam" data-aksi="paket-ekstrak" data-id="${pk.id}" data-uji="pk-ekstrak">${ikon('download')}<span>Ekstrak ke Word</span></button><button type="button" class="tombol tombol-diam" data-aksi="paket-ubah">${ikon('settings')}<span>Pengaturan</span></button>`)}
     <div class="baris-bungkus jarak-bawah">${lencanaStatus(pk.status)}<span class="lencana lencana-primer">${MAPEL[pk.mapel] || pk.mapel}</span><span class="lencana">${pk.kategori}</span>
       <span class="teks-redam">${formatAngka(pk.durasiMenit)} menit · ${formatAngka(soal.length)} soal · ${formatAngka(pk.jumlahPercobaan)} percobaan · oleh ${pk.namaPemilik}</span></div>
     ${sedangDikerjakan ? h`<div class="peringatan peringatan-waspada jarak-bawah" data-uji="banner-sedang">${ikon('clock')}<div>
@@ -7693,9 +7697,10 @@ function gambarEditor() {
       : (arsip ? h`<div class="peringatan peringatan-waspada jarak-bawah">${ikon('layers')}<div><p><strong>Paket diarsipkan.</strong> Kembalikan ke Draf bila ingin mengubah soalnya.</p></div></div>`
         : (pk.status === 'Terbit' ? h`<div class="peringatan jarak-bawah">${ikon('info')}<div><p><strong>Paket sedang terbit.</strong> Perubahan soal langsung berlaku untuk siswa yang mengerjakan setelahnya.</p></div></div>`
           : h`<div class="peringatan jarak-bawah">${ikon('info')}<div><p>Paket belum terlihat siswa. Soal boleh disimpan belum lengkap dan dilengkapi bertahap; paket baru bisa diterbitkan setelah semua soal lengkap (pertanyaan, semua opsi, dan kunci).</p>${nKurang ? h`<p data-uji="ringkas-kurang"><strong>${formatAngka(nKurang)} soal belum lengkap.</strong> Tombol ubah pada soal yang bertanda "Belum lengkap" menunjukkan apa yang masih kurang.</p>` : ''}</div></div>`)))}
+    ${pk.idMateri ? h`<div class="peringatan jarak-bawah" data-uji="banner-latihan-otomatis">${ikon('info')}<div><p><strong>Paket latihan otomatis.</strong> Soal masuk sendiri dari paket Try Out yang terbit. Durasi mengikuti jumlah soal × 3 menit (paling lama 60 menit) dan tiap sesi mengambil 20 soal acak. Soal yang berasal dari paket Try Out bila diubah di sini juga mengubah soal asalnya (Anda diminta konfirmasi). Soal yang Anda impor ke sini tidak punya asal dan bebas diubah.</p></div></div>` : ''}
     <div class="kartu jarak-bawah"><div class="kartu-judul"><span class="ikon-bulat">${ikon('check-circle')}</span><h3>Status paket</h3></div>
       <div class="baris-bungkus">${aksiStatus.map(function (a) { return h`<button type="button" class="${a[3]}" data-aksi="paket-status" data-ke="${a[0]}">${ikon(a[2])}<span>${a[1]}</span></button>`; })}
-        ${bisaHapus ? h`<button type="button" class="tombol tombol-bahaya-garis rata-kanan" data-aksi="paket-hapus">${ikon('trash')}<span>Hapus paket</span></button>` : h`<span class="bantu rata-kanan">Paket berriwayat hanya bisa diarsipkan.</span>`}</div></div>
+        ${pk.idMateri ? h`<span class="bantu rata-kanan">Paket latihan tidak dihapus; arsipkan bila tidak dipakai.</span>` : bisaHapus ? h`<button type="button" class="tombol tombol-bahaya-garis rata-kanan" data-aksi="paket-hapus">${ikon('trash')}<span>Hapus paket</span></button>` : h`<span class="bantu rata-kanan">Paket berriwayat hanya bisa diarsipkan.</span>`}</div></div>
     ${adaJalurToken(pk) ? h`<section class="kartu jarak-bawah" id="token-panel" aria-labelledby="h-token">${kerangkaPanelToken(pk)}</section>` : ''}
     ${htmlKartuPembahasanStaf(pk, edSt.pembahasan)}
     ${h`<div class="kartu-judul"><h3 class="tanpa-margin">Soal <span class="teks-redam angka">(${formatAngka(soal.length)}/100)</span></h3>
@@ -7978,11 +7983,20 @@ KIRIM['soal-simpan'] = function (form) {
   const selMateri = el('#so-materi', form);
   if (selMateri) { data.materi = selMateri.value; const cbMateri = el('#so-materi-diperiksa', form); if (cbMateri && cbMateri.checked) data.materi_diperiksa = true; }   // T12.0: tanpa kolom ini (gagal dimuat) materi soal tidak berubah
   form.setAttribute('data-sibuk', 'ya');
+  function sesudahSimpan() {
+    const api = modalTeratas(); if (api) api.tutup('disimpan');
+    toast(id ? 'Soal diperbarui.' : 'Soal ditambahkan.', 'sukses');
+    return segarkanEditor();
+  }
   kerjakan(tombolKirim(form), function () {
-    return panggil('soal.simpan', data).then(function () {
-      const api = modalTeratas(); if (api) api.tutup('disimpan');
-      toast(id ? 'Soal diperbarui.' : 'Soal ditambahkan.', 'sukses');
-      return segarkanEditor();
+    return panggil('soal.simpan', data).then(sesudahSimpan).catch(function (e) {
+      // T15.0: soal latihan bersumber ikut mengubah soal asal; kirim ulang dengan token setelah Admin setuju
+      if (!e || e.kode !== 'KONFIRMASI_SUMBER' || !e.data) throw e;
+      return konfirmasiSumber(e.data).then(function (ya) {
+        if (!ya) return null;
+        data.konfirmasi_sumber = e.data.konfirmasi;
+        return panggil('soal.simpan', data).then(sesudahSimpan);
+      });
     });
   }).catch(function (e) {
     if (['VALIDASI', 'KUNCI_TIDAK_SAH', 'TERKUNCI', 'STATUS', 'BATAS', 'SEDANG_DIKERJAKAN'].indexOf(e.kode) >= 0) galatForm(form, e.message); else gagalUmum(e);
@@ -12916,17 +12930,14 @@ function renderMateriSoal(p, c) {
   Promise.all([
     panggil('materisoal.cakupan', {}),
     panggil('materisoal.daftar', admin ? { semua: true, jumlah: true } : {}),
-    panggil('paket.daftar', {}, { ulang: true }).catch(function () { return []; }),
-    panggil('latihan.ringkas', {}, { ulang: true }).catch(function () { return null; })
+    panggil('paket.daftar', {}, { ulang: true }).catch(function () { return []; })
   ]).then(function (hasil) {
     if (!c.ok()) return;
-    mtrSt.latihan = hasil[3] || null;
-    if (!mtrSt.ltMapel) mtrSt.ltMapel = 'IPA';
     mtrSt.cakupan = hasil[0].mapel || [];
     mtrSt.semua = hasil[1].materi || [];
     mtrSt.paket = hasil[2] || [];
     if (!mtrSt.lihat || MAPEL_URUT.indexOf(mtrSt.lihat) < 0) mtrSt.lihat = 'IPA';
-    pasang(el('#mtr-isi'), h`${mtrHtmlCakupan()}${mtrHtmlPemetaan()}${mtrHtmlLatihan()}<section class="kartu jarak-bawah" aria-labelledby="h-mtr-daftar" data-uji="mtr-daftar-kartu"><div class="kartu-judul"><span class="ikon-bulat">${ikon('target')}</span><h3 id="h-mtr-daftar">Daftar materi</h3></div>
+    pasang(el('#mtr-isi'), h`${mtrHtmlCakupan()}${mtrHtmlPemetaan()}<section class="kartu jarak-bawah" aria-labelledby="h-mtr-daftar" data-uji="mtr-daftar-kartu"><div class="kartu-judul"><span class="ikon-bulat">${ikon('target')}</span><h3 id="h-mtr-daftar">Daftar materi</h3></div>
       <div id="mtr-daftar">${mtrHtmlDaftar()}</div></section>`);
   }).catch(function (e) { if (c.ok()) tampilkanGalatMuat(c.wadah, e, true); });
 }
@@ -13181,107 +13192,97 @@ KIRIM['mtr-simpan'] = function (form) {
     if (['VALIDASI', 'DUPLIKAT', 'BATAS', 'TIDAK_ADA'].indexOf(e.kode) >= 0) galatForm(form, e.message); else gagalUmum(e);
   }).then(function () { form.removeAttribute('data-sibuk'); });
 };
-// ── Latihan per materi (T14.0) ──
-function ltmCari(kode) { return ((mtrSt.latihan && mtrSt.latihan.materi) || []).filter(function (r) { return r.kode === kode; })[0]; }
-function ltmBarisHtml(r, admin) {
+// ── Latihan Materi (T15.0): menu khusus; paket terbit dan sinkron otomatis ──
+const ltSt = { data: null, mapel: 'IPA' };
+const LT_BIDANG = { jenis: 'Jenis soal', stimulus: 'Bahan soal', pertanyaan: 'Pertanyaan', opsi: 'Opsi', kunci: 'Kunci jawaban', pembahasan: 'Pembahasan', label_bs: 'Label Benar/Salah' };
+function ltBarisHtml(r, admin) {
   const p = r.paket;
   const info = p
-    ? h`${lencanaStatus(p.status)} <span>${formatAngka(p.jumlahSoal)} soal${p.ambilSoal > 0 && p.ambilSoal < p.jumlahSoal ? ' · ' + formatAngka(p.ambilSoal) + ' diacak per percobaan' : ''} · ${formatAngka(p.durasiMenit)} menit${p.jumlahPercobaan ? ' · ' + formatAngka(p.jumlahPercobaan) + ' percobaan' : ''}</span>`
-    : h`<span class="teks-redam">Belum ada paket latihan</span>`;
-  const baru = r.kandidatBaru > 0
-    ? h`<span class="lencana lencana-info" data-uji="ltm-baru">${formatAngka(r.kandidatBaru)} soal baru bisa diambil</span>`
-    : (p ? h`<span class="teks-redam">Semua soal sudah diambil</span>` : '');
-  const tak = r.takLengkap > 0 ? h`<span class="teks-redam" data-uji="ltm-tak-lengkap">${formatAngka(r.takLengkap)} soal belum lengkap tidak diambil</span>` : '';
-  const aksi = admin ? h`<div class="ltm-aksi">
-      ${r.kandidatBaru > 0 || !p ? h`<button type="button" class="tombol tombol-kecil" data-aksi="ltm-bangun" data-kode="${r.kode}" data-uji="ltm-bangun"${!p && !r.kandidatBaru ? mentah(' disabled') : ''}>${ikon('plus')}<span>${p ? 'Tambah ' + formatAngka(r.kandidatBaru) + ' soal' : 'Bangun paket'}</span></button>` : ''}
-      ${p ? h`<button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="ltm-atur" data-kode="${r.kode}" data-uji="ltm-atur">${ikon('settings')}<span>Atur</span></button>
-        <button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="ltm-kelola" data-id="${p.id}" data-uji="ltm-kelola">${ikon('edit')}<span>Kelola soal</span></button>
-        ${p.status === 'Draf' && p.jumlahSoal > 0 ? h`<button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="ltm-terbit" data-id="${p.id}" data-uji="ltm-terbit">${ikon('check')}<span>Terbitkan</span></button>` : ''}` : ''}
-    </div>` : (p ? h`<div class="ltm-aksi"><span class="teks-redam">Dikelola Admin</span></div>` : '');
-  return h`<li class="ltm-baris" data-uji="ltm-materi" data-kode="${r.kode}"><div class="ltm-judul"><strong>${r.nama}</strong> <span class="teks-redam">${r.kode}</span></div>
-    <div class="ltm-info">${info}</div><div class="ltm-info">${baru}${tak}</div>${aksi}</li>`;
+    ? h`${lencanaStatus(p.status)} <span>${formatAngka(p.jumlahSoal)} soal · ${formatAngka(p.perSesi)} per sesi · ${formatAngka(p.durasiMenit)} menit${p.jumlahPercobaan ? ' · ' + formatAngka(p.jumlahPercobaan) + ' percobaan' : ''}</span>`
+    : h`<span class="teks-redam">Paket latihan dibuat saat sinkron berikutnya</span>`;
+  const tunggu = [];
+  if (r.kandidatBaru > 0) tunggu.push(h`<span class="lencana lencana-info" data-uji="lt-baru">${formatAngka(r.kandidatBaru)} soal baru menunggu</span>`);
+  if (p && p.selisih > 0) tunggu.push(h`<span class="lencana lencana-info" data-uji="lt-selisih">${formatAngka(p.selisih)} soal berbeda dari asalnya</span>`);
+  if (r.takLengkap > 0) tunggu.push(h`<span class="teks-redam" data-uji="lt-tak-lengkap">${formatAngka(r.takLengkap)} soal belum lengkap tidak diambil</span>`);
+  const aksi = h`<div class="ltm-aksi">
+      ${admin && (r.kandidatBaru > 0 || (p && p.selisih > 0)) ? h`<button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="lt-sinkron" data-kode="${r.kode}" data-uji="lt-sinkron-satu">${ikon('refresh')}<span>Sinkronkan</span></button>` : ''}
+      ${p ? h`<button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="lt-kelola" data-id="${p.id}" data-uji="lt-kelola">${ikon(admin ? 'edit' : 'eye')}<span>${admin ? 'Kelola' : 'Lihat'}</span></button>` : ''}
+    </div>`;
+  return h`<li class="ltm-baris" data-uji="lt-materi" data-kode="${r.kode}"><div class="ltm-judul"><strong>${r.nama}</strong> <span class="teks-redam">${r.kode}</span></div>
+    <div class="ltm-info">${info}</div><div class="ltm-info">${tunggu}</div>${aksi}</li>`;
 }
-function ltmHtmlIsi() {
-  const d = mtrSt.latihan;
-  if (!d) return h`<p class="bantu tanpa-margin" data-uji="ltm-galat">Data latihan belum bisa dimuat. Muat ulang halaman ini.</p>`;
+function ltHtmlIsi() {
+  const d = ltSt.data;
+  if (!d) return h`<p class="bantu tanpa-margin" data-uji="lt-galat">Data latihan belum bisa dimuat. Muat ulang halaman ini.</p>`;
+  const a = d.aturan || { soalPerSesi: 20, menitPerSoal: 3 };
   const admin = !!d.bisaKelola;
-  const baris = d.materi.filter(function (r) { return r.mapel === mtrSt.ltMapel && r.aktif; });
+  const semuaBaris = d.materi.filter(function (r) { return r.aktif; });
+  const menunggu = semuaBaris.reduce(function (n, r) { return n + (r.kandidatBaru || 0) + ((r.paket && r.paket.selisih) || 0); }, 0);
+  const baris = semuaBaris.filter(function (r) { return r.mapel === ltSt.mapel; });
   const ada = baris.filter(function (r) { return r.paket || r.totalKolam > 0; });
   const kosong = baris.filter(function (r) { return !(r.paket || r.totalKolam > 0); });
-  return h`<div class="segmen" role="radiogroup" aria-label="Mata pelajaran latihan">${MAPEL_URUT.map(function (k) { return h`<label>${ikon('check')}<input type="radio" name="ltm-lihat" value="${k}" data-masuk="ltm-lihat" data-uji="ltm-lihat-${k}"${k === mtrSt.ltMapel ? mentah(' checked') : ''}><span>${MAPEL[k]}</span></label>`; })}</div>
-    ${ada.length ? h`<ul class="ltm-daftar" data-uji="ltm-daftar">${ada.map(function (r) { return ltmBarisHtml(r, admin); })}</ul>`
-      : h`<div class="kosong kosong-kecil" data-uji="ltm-kosong"><p>Belum ada soal bertanda materi di paket yang sudah Terbit untuk mata pelajaran ini.</p></div>`}
-    ${kosong.length ? h`<details class="ltm-lain" data-uji="ltm-lain"><summary>${formatAngka(kosong.length)} materi belum ada soalnya</summary><ul class="cpm-nama-saja">${kosong.map(function (r) { return h`<li>${r.nama} <span class="teks-redam">${r.kode}</span></li>`; })}</ul></details>` : ''}`;
-}
-function mtrHtmlLatihan() {
-  const admin = !!(mtrSt.latihan && mtrSt.latihan.bisaKelola);
-  return h`<section class="kartu jarak-bawah" aria-labelledby="h-mtr-latihan" data-uji="mtr-latihan"><div class="kartu-judul"><span class="ikon-bulat">${ikon('book-open')}</span><h3 id="h-mtr-latihan">Latihan per materi</h3></div>
-    <p class="bantu">Tiap materi punya satu paket latihan yang berisi salinan soal bertanda materi itu dari <strong>semua paket yang sudah Terbit</strong>, tanpa soal kembar.${admin ? ' Tekan Bangun paket atau Tambah soal untuk mengambil soal terbaru. Setelah itu paket dikelola di Paket Soal seperti paket lain: soal bisa ditambah, dikurangi, atau diubah, lalu diterbitkan. Soal yang sudah Anda buang tidak akan ditambahkan lagi.' : ' Paket latihan dibangun dan dikelola Admin.'}</p>
-    <div id="ltm-isi" aria-live="polite">${ltmHtmlIsi()}</div></section>`;
-}
-function ltmSegarkan() { const w = el('#ltm-isi'); if (w) pasang(w, ltmHtmlIsi()); }
-function ltmGanti(baris) {
-  const d = mtrSt.latihan;
-  if (!d || !baris) return;
-  d.materi = d.materi.map(function (r) { return r.kode === baris.kode ? baris : r; });
-  ltmSegarkan();
-}
-function ltmMuatUlang() {
-  return panggil('latihan.ringkas', {}, { ulang: true }).then(function (d) { mtrSt.latihan = d; ltmSegarkan(); });
-}
-MASUKAN['ltm-lihat'] = function (r) {
-  if (!r.checked) return;
-  mtrSt.ltMapel = r.value;
-  ltmSegarkan();
-  const lagi = el('input[name="ltm-lihat"]:checked'); if (lagi) lagi.focus();
-};
-AKSI['ltm-bangun'] = function (b) {
-  const kode = b.getAttribute('data-kode');
-  kerjakan(b, function () {
-    return panggil('latihan.bangun', { kode: kode }).then(function (r) {
-      ltmGanti(r.baris);
-      toast((r.dibangun ? 'Paket latihan dibangun: ' : 'Ditambahkan: ') + formatAngka(r.ditambah) + ' soal' + (r.dilewati ? ' (' + formatAngka(r.dilewati) + ' soal belum lengkap tidak diambil)' : '') + '.', 'sukses');
-    });
-  }, 'Mengambil soal…').catch(gagalUmum);
-};
-AKSI['ltm-kelola'] = function (b) { navigateTo('paket-edit', { id: b.getAttribute('data-id') }); };
-AKSI['ltm-terbit'] = function (b) {
-  const id = b.getAttribute('data-id');
-  kerjakan(b, function () {
-    return panggil('paket.ubahStatus', { id: id, status: 'Terbit' }).then(function () { toast('Paket latihan diterbitkan. Siswa melihatnya di Materi Saya dan Latihan soal.', 'sukses'); return ltmMuatUlang(); });
-  }, 'Menerbitkan…').catch(gagalUmum);
-};
-AKSI['ltm-atur'] = function (b) {
-  const r = ltmCari(b.getAttribute('data-kode'));
-  if (!r || !r.paket) return;
-  const a = (mtrSt.latihan && mtrSt.latihan.aturan) || { soalMaks: 100 };
-  modal({
-    judul: 'Atur latihan: ' + r.nama,
-    badan: h`<form id="f-ltm" data-kirim="ltm-atur" data-kode="${r.kode}" novalidate>
-      <div data-galat aria-live="polite"></div>
-      <div class="isian"><label for="ltm-f-ambil">Jumlah soal per percobaan</label><input class="kontrol angka" id="ltm-f-ambil" name="ambil_soal" type="number" min="0" max="${a.soalMaks}" step="1" inputmode="numeric" value="${String(r.paket.ambilSoal || 0)}" data-uji="ltm-f-ambil" aria-describedby="ltm-f-ambil-b"><p class="bantu" id="ltm-f-ambil-b">Soal diacak dari seluruh isi paket setiap kali siswa memulai, jadi latihan tidak selalu sama. Isi 0 bila semua soal harus dikerjakan.</p></div>
-      <div class="isian"><label for="ltm-f-menit">Durasi (menit)</label><input class="kontrol angka" id="ltm-f-menit" name="durasi_menit" type="number" min="1" max="300" step="1" inputmode="numeric" value="${String(r.paket.durasiMenit)}" data-uji="ltm-f-menit"></div>
-    </form>`,
-    aksi: [{ id: 'batal', label: 'Batal', gaya: 'diam' }, { id: 'simpan', label: 'Simpan', gaya: 'utama', tipe: 'submit', form: 'f-ltm' }]
+  const kelompok = [];
+  ada.forEach(function (r) {
+    const k = r.kelompok || 'Lainnya';
+    let g = kelompok.filter(function (x) { return x.nama === k; })[0];
+    if (!g) { g = { nama: k, baris: [] }; kelompok.push(g); }
+    g.baris.push(r);
   });
+  return h`${d.siap === false ? h`<div class="peringatan peringatan-waspada jarak-bawah" data-uji="lt-belum-siap">${ikon('alert-triangle')}<div><p><strong>Latihan materi belum siap.</strong> Jalankan fungsi pasangAwal di Apps Script sekali, lalu muat ulang halaman ini.</p></div></div>` : ''}
+    <div class="peringatan jarak-bawah" data-uji="lt-aturan">${ikon('info')}<div><p>Paket latihan <strong>terbit dan diperbarui otomatis</strong>. Soal bertanda materi dari paket Try Out yang diterbitkan Admin atau Guru (jalur umum) langsung masuk ke latihan materinya, tanpa soal kembar. Tiap sesi mengambil <strong>${formatAngka(a.soalPerSesi)} soal acak</strong> dengan waktu <strong>${formatAngka(a.menitPerSoal)} menit per soal</strong>. Koreksi di paket asal ikut mengubah latihan.${admin ? ' Tombol Kelola membuka paketnya untuk mengatur, menambah soal lewat impor, atau menghapus soal.' : ' Paket latihan dikelola Admin; Anda bisa melihat isinya.'}</p></div></div>
+    ${admin ? h`<div class="baris-bungkus jarak-bawah"><button type="button" class="tombol tombol-garis" data-aksi="lt-sinkron" data-uji="lt-sinkron-semua"${d.siap === false ? mentah(' disabled') : ''}>${ikon('refresh')}<span>Sinkronkan sekarang</span></button>
+      <span class="teks-redam" data-uji="lt-menunggu">${menunggu > 0 ? formatAngka(menunggu) + ' soal menunggu sinkron (biasanya otomatis saat paket diterbitkan).' : 'Semua latihan sudah sinkron.'}</span></div>` : ''}
+    <div class="segmen jarak-bawah" role="radiogroup" aria-label="Mata pelajaran latihan">${MAPEL_URUT.map(function (k) { return h`<label>${ikon('check')}<input type="radio" name="lt-lihat" value="${k}" data-masuk="lt-lihat" data-uji="lt-lihat-${k}"${k === ltSt.mapel ? mentah(' checked') : ''}><span>${MAPEL[k]}</span></label>`; })}</div>
+    ${kelompok.length ? kelompok.map(function (g) {
+      return h`<section class="kartu jarak-bawah" data-uji="lt-kelompok"><div class="kartu-judul"><span class="ikon-bulat">${ikon('book-open')}</span><h3>${g.nama}</h3></div><ul class="ltm-daftar" data-uji="lt-daftar">${g.baris.map(function (r) { return ltBarisHtml(r, admin); })}</ul></section>`;
+    }) : h`<div class="kosong kosong-kecil" data-uji="lt-kosong"><p>Belum ada soal bertanda materi di paket yang sudah Terbit untuk mata pelajaran ini.</p></div>`}
+    ${kosong.length ? h`<details class="ltm-lain" data-uji="lt-lain"><summary>${formatAngka(kosong.length)} materi belum ada soalnya</summary><ul class="cpm-nama-saja">${kosong.map(function (r) { return h`<li>${r.nama} <span class="teks-redam">${r.kode}</span></li>`; })}</ul></details>` : ''}`;
+}
+function ltSegarkan() { const w = el('#lt-isi'); if (w) pasang(w, ltHtmlIsi()); }
+function renderLatihanMateri(p, c) {
+  pasang(c.wadah, h`
+    ${kepalaHalaman('Latihan Materi', 'Paket latihan tiap materi, terkumpul otomatis dari soal paket Try Out. Dipisah dari Paket Soal agar tidak tercampur.')}
+    <div id="lt-isi" aria-live="polite"><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat latihan materi…</span></div></div>`);
+  fokusJudul();
+  panggil('latihan.ringkas', {}, { ulang: true }).then(function (d) {
+    if (!c.ok()) return;
+    ltSt.data = d;
+    ltSegarkan();
+  }).catch(function (e) { if (c.ok()) tampilkanGalatMuat(c.wadah, e, true); });
+}
+MASUKAN['lt-lihat'] = function (r) {
+  if (!r.checked) return;
+  ltSt.mapel = r.value;
+  ltSegarkan();
+  const lagi = el('input[name="lt-lihat"]:checked'); if (lagi) lagi.focus();
 };
-KIRIM['ltm-atur'] = function (form) {
-  bersihGalat(form);
-  const v = nilaiForm(form);
-  const ambil = parseInt(v.ambil_soal, 10), menit = parseInt(v.durasi_menit, 10);
-  if (!isFinite(ambil) || ambil < 0) { galatIsian(form, 'ambil_soal', 'Isi bilangan bulat 0 atau lebih.'); return; }
-  if (!isFinite(menit) || menit < 1) { galatIsian(form, 'durasi_menit', 'Durasi minimal 1 menit.'); return; }
-  form.setAttribute('data-sibuk', 'ya');
-  kerjakan(tombolKirim(form), function () {
-    return panggil('latihan.atur', { kode: form.getAttribute('data-kode'), ambil_soal: ambil, durasi_menit: menit }).then(function (r) {
-      const api = modalTeratas(); if (api) api.tutup('disimpan');
-      ltmGanti(r.baris);
-      toast('Pengaturan latihan disimpan.', 'sukses');
+AKSI['lt-kelola'] = function (b) { navigateTo('paket-edit', { id: b.getAttribute('data-id') }); };
+AKSI['lt-sinkron'] = function (b) {
+  const kode = b.getAttribute('data-kode') || '';
+  kerjakan(b, function () {
+    return panggil('latihan.sinkron', kode ? { kode: kode } : {}).then(function (r) {
+      if (r && r.ringkas) { ltSt.data = r.ringkas; ltSegarkan(); }
+      const x = (r && r.hasil) || {};
+      if (x.dilewati === 'BELUM_PASANG') { toast('Jalankan pasangAwal di Apps Script dulu.', 'galat'); return; }
+      const bagian = [];
+      if (x.dibangun) bagian.push(formatAngka(x.dibangun) + ' paket dibuat');
+      if (x.ditambah) bagian.push(formatAngka(x.ditambah) + ' soal ditambah');
+      if (x.diperbarui) bagian.push(formatAngka(x.diperbarui) + ' soal diperbarui');
+      toast((bagian.length ? 'Sinkron selesai: ' + bagian.join(', ') : 'Semua sudah sinkron') + '.' + (x.tertunda ? ' ' + formatAngka(x.tertunda) + ' materi ditunda karena sedang dikerjakan siswa.' : ''), 'sukses');
     });
-  }).catch(function (e) {
-    if (['VALIDASI', 'TERKUNCI', 'STATUS'].indexOf(e.kode) >= 0) galatForm(form, e.message); else gagalUmum(e);
-  }).then(function () { form.removeAttribute('data-sibuk'); });
+  }, 'Menyinkronkan…').catch(gagalUmum);
 };
+/** Konfirmasi sebelum soal latihan bersumber disimpan dan ikut mengubah soal asalnya (T15.0). */
+function konfirmasiSumber(d) {
+  const a = d.asal || {};
+  const bidang = (d.bidang || []).map(function (k) { return LT_BIDANG[k] || k; }).join(', ');
+  return konfirmasi({
+    judul: 'Ubah juga soal di paket asal?', ya: 'Simpan dan ubah soal asal',
+    badan: h`<p class="tanpa-margin">Soal ini disalin dari paket <strong>${a.namaPaket}</strong> (${a.status}, milik ${a.pemilik}). Perubahan yang Anda simpan akan <strong>ikut diterapkan pada soal aslinya</strong> di sana.</p>
+      <p class="bantu" data-uji="ks-bidang">Yang berubah: ${bidang}.</p>
+      ${d.koreksiNilai ? h`<div class="peringatan peringatan-waspada" data-uji="ks-koreksi">${ikon('alert-triangle')}<div><p><strong>Kunci jawaban berubah dan paket asal sudah dikerjakan ${formatAngka(a.percobaan)} kali.</strong> Nilai siswa dihitung ulang otomatis: ${formatAngka(d.terdampak)} pengerjaan terdampak, ${formatAngka(d.berubah)} nilai berubah (${formatAngka(d.naik)} naik, ${formatAngka(d.turun)} turun).</p></div></div>` : ''}`
+  });
+}
 AKSI['mtr-aktif'] = function (b) {
   panggil('materisoal.setAktif', { kode: b.getAttribute('data-kode'), aktif: b.getAttribute('data-ke') === '1' }).then(mtrMuatDaftar).catch(gagalUmum);
 };
@@ -14176,7 +14177,17 @@ function cpmGambarKelas() {
         <div class="kosong kosong-kecil"><p>Pilih sebuah materi untuk melihat sebaran dan siswa yang perlu dibantu.</p></div></section>
     </div>`}`);
   if (r.siswaBerdata > 0) cpmGambarDaftarMateri();
+  cpmUkurKisi();
 }
+
+/** Tinggi dua panel (materi di kiri, siswa di kanan) dibuat sama dengan sisa layar supaya masing-masing bisa digulir sendiri (desktop). */
+function cpmUkurKisi() {
+  const k = el('.cpm-kisi'); if (!k) return;
+  if (window.innerWidth < 1100) { k.style.removeProperty('--cpm-tinggi'); return; }
+  const atas = k.getBoundingClientRect().top + (window.pageYOffset || 0);
+  k.style.setProperty('--cpm-tinggi', Math.max(288, Math.round(window.innerHeight - atas - 24)) + 'px');
+}
+if (!window.__cpmUkurPasang) { window.__cpmUkurPasang = true; window.addEventListener('resize', function () { try { cpmUkurKisi(); } catch (e) { /* abaikan */ } }); }
 
 function cpmGambarDaftarMateri() {
   const d = cpmSt.data, wadah = el('#cpm-daftar'); if (!wadah) return;
@@ -14218,6 +14229,7 @@ AKSI['cpm-materi'] = function (b) {
     <div class="cpm-sebaran" data-uji="cpm-sebaran">${['baik', 'cukup', 'perlu', 'belum'].map(function (k) { return h`<span class="cpm-chip">${cpmLencana(k)} <strong>${formatAngka(s[k])}</strong> siswa</span>`; })}</div>
     ${daftar}
     <div id="cpm-siswa" data-uji="cpm-siswa-detail" aria-live="polite"></div>`);
+  wadah.scrollTop = 0;
   try { const j = el('#cpm-detail-j'); if (j) { if (window.matchMedia && window.matchMedia('(max-width: 1099px)').matches && j.scrollIntoView) j.scrollIntoView(); j.focus({ preventScroll: true }); } } catch (e) { /* abaikan */ }
 };
 
