@@ -8052,9 +8052,10 @@ KIRIM['soal-simpan'] = function (form) {
   const selMateri = el('#so-materi', form);
   if (selMateri) { data.materi = selMateri.value; const cbMateri = el('#so-materi-diperiksa', form); if (cbMateri && cbMateri.checked) data.materi_diperiksa = true; }   // T12.0: tanpa kolom ini (gagal dimuat) materi soal tidak berubah
   form.setAttribute('data-sibuk', 'ya');
-  function sesudahSimpan() {
+  function sesudahSimpan(hasil) {
     const api = modalTeratas(); if (api) api.tutup('disimpan');
-    toast(id ? 'Soal diperbarui.' : 'Soal ditambahkan.', 'sukses');
+    const pd = hasil && hasil.pindah;
+    toast(pd ? 'Soal dipindahkan ke latihan materi "' + pd.namaMateri + '".' + (pd.asalIkut ? ' Materi soal asalnya di paket Try Out ikut berubah.' : '') : (id ? 'Soal diperbarui.' : 'Soal ditambahkan.'), 'sukses');
     return segarkanEditor();
   }
   kerjakan(tombolKirim(form), function () {
@@ -12967,7 +12968,7 @@ function isiMateriForm(form, s) {
     const usulan = !!(s && s.materi && s.materiStatus === 'usulan');
     pasang(w, h`<label for="so-materi">Materi <span class="opsional">(opsional)</span></label>
       <select class="kontrol" id="so-materi" name="materi" data-uji="so-materi" aria-describedby="so-materi-b">${mtrHtmlOpsi(daftar, kini)}</select>
-      <p class="bantu" id="so-materi-b">Dipakai untuk laporan ketercapaian per materi. Pilih satu materi yang paling sesuai dengan soal ini.</p>
+      <p class="bantu" id="so-materi-b">${edSt.paket.idMateri ? 'Memilih materi lain memindahkan soal ini ke latihan materi tersebut, dan materi soal asalnya di paket Try Out ikut berubah.' : 'Dipakai untuk laporan ketercapaian per materi. Pilih satu materi yang paling sesuai dengan soal ini.'}</p>
       ${usulan ? h`<label class="saklar im-paham" data-uji="so-materi-diperiksa-label"><input type="checkbox" id="so-materi-diperiksa" name="materi_diperiksa" data-uji="so-materi-diperiksa"><span class="jalur"></span><span>Materi ini usulan Claude dan belum diperiksa. Centang bila sudah Anda periksa.</span></label>` : ''}`);
   }).catch(function () {   });
 }

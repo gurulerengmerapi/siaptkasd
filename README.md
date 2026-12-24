@@ -1,6 +1,6 @@
 # Siap TKA SD — frontend (GitHub Pages)
 
-Versi situs: 1.24.0-t16.0 (server Kode.gs: 1.23.0-t15.0)
+Versi aplikasi: 1.24.1-t16.1
 
 Berkas-berkas ini adalah **frontend statis** Siap TKA SD. Backend-nya (Google Apps Script) dikirim terpisah dan **tidak** ada di repository ini.
 
