@@ -1,6 +1,6 @@
 # Siap TKA SD T7.4 — Panduan memasang dan memperbarui: backend di Google Apps Script, tampilan di GitHub Pages
 
-Versi aplikasi: `1.23.0-t15.0` (skema data **18**; **`pasangAwal` wajib dijalankan sekali** dari versi yang lebih lama dari 1.22.0-t14.0; dari 1.22.0-t14.0 **tidak perlu**). T15.0 (bagian 6zi di `PANDUAN.md`): **latihan materi otomatis**. Menu baru **Latihan Materi** (Admin kelola, Guru lihat): paket latihan tiap materi terbit dan diperbarui sendiri dari soal paket Try Out yang diterbitkan, tanpa tombol Bangun paket atau Terbitkan; tiap sesi 20 soal acak dengan waktu 3 menit per soal; koreksi di paket asal ikut mengubah latihan, dan sebaliknya (dengan konfirmasi). Juga: panel materi dan panel siswa di **Capaian Materi** punya scroll sendiri-sendiri. Isi sebelumnya, T14.0 (bagian 6zh di `PANDUAN.md`): **latihan per materi**. Setiap materi punya satu paket "Latihan: <nama materi>" berisi salinan soal bertanda materi itu dari semua paket yang sudah Terbit; Admin membangunnya dari menu **Materi Soal**, siswa memulainya dari tombol **Latihan** di **Materi Saya**. Isi sebelumnya: T13.0 (bagian 6zg di `PANDUAN.md`): **laporan ketercapaian per materi**. Menu **Capaian Materi** untuk Admin dan Guru (persen kelas per materi, sebaran siswa, siswa terlemah, dan capaian tiap siswa) dan menu **Materi Saya** untuk siswa (materi diurutkan dari yang paling perlu dipelajari). Isi sebelumnya: (T12.0) skema data **17**: dua kolom baru, `materi` dan `materi_status`, di tabel Soal, dan satu tabel baru, `MateriSoal` (74 materi baku); **`pasangAwal` wajib dijalankan sekali** dari versi mana pun yang lebih lama. T12.0 (bagian 6zf): **setiap soal bisa ditandai materinya** (IPA, Matematika, Bahasa Indonesia), lengkap dengan menu **Materi Soal** untuk Admin dan Guru: daftar materi (Admin mengelola), pilihan materi di editor soal dan impor .txt, serta ekspor/impor pemetaan untuk soal yang sudah diunggah. Laporan ketercapaian per materi dan latihan per materi belum ada (tahap berikutnya). Isi sebelumnya: (T11.0) **skema data 16**: satu kolom baru, `label_bs`, di tabel Soal; **`pasangAwal` wajib dijalankan sekali** dari versi mana pun yang lebih lama. T11.0 (bagian 6ze): **soal Benar–Salah boleh memakai pasangan pilihan lain** (Sesuai/Tidak sesuai, Setuju/Tidak setuju, Sebelum/Sesudah, Ya/Tidak, Fakta/Opini, atau ketik sendiri), per soal; jawaban tersimpan tetap sama (kiri = Benar, kanan = Salah), dan impor .txt membaca baris `label:`. Isi sebelumnya: **skema data 15**; T10.3 tidak mengubah skema dan `pasangAwal` tidak perlu. T10.3 (bagian 6zd): **tombol "Pasang aplikasi" kini memasang lewat Chrome (aplikasi web/PWA), tanpa berkas APK; kunci `APK_URL` dihapus**. Isi sebelumnya: T10.2 tidak mengubah skema dan `pasangAwal` tidak perlu. T10.2 (bagian 6zc): **ruang ujian di HP dirapikan** (kepala satu baris, status simpan jadi ikon, bilah bawah ramping, bacaan tanpa gulir ganda, gambar dibatasi tinggi dan bisa diperbesar); **tampilan desktop dan tablet tidak berubah**. Isi sebelumnya: T10.1 tidak mengubah skema: batas gambar Admin tanpa batas dan Guru 1500, serta tombol unduh aplikasi Android lewat `APK_URL` di `js/config.js`, bagian 6zb di `PANDUAN.md`. Skema 15: tabel baru `TargetNilai`; T10.0 menambah target nilai siswa dan unduh PDF perkembangan, bagian 6z di `PANDUAN.md`. Skema 14 sebelumnya: kolom baru `jumlah_paket` di tabel RingkasanPeringkat, ditambah `kunci_claude` di tabel Soal (skema 13) dan `sekolah` di tabel Akun (skema 12) bila Anda dari versi yang lebih lama; **`pasangAwal` wajib dijalankan sekali** dari versi mana pun yang lebih lama, langkah U3b). T7.7 menambah guru per sekolah, guru tamu, pilihan sekolah di Dasbor, dan menu Perkembangan Siswa dengan laporan PDF.
+Versi situs: `1.24.0-t16.0` (alamat halaman `#/menu`, kartu Latihan Materi, pilih siswa di Capaian Materi, daftar materi lebih tinggi). Versi server (`Kode.gs`): `1.23.0-t15.0`, **tidak berubah**. Isi versi sebelumnya: versi aplikasi `1.23.0-t15.0` (skema data **18**; **`pasangAwal` wajib dijalankan sekali** dari versi yang lebih lama dari 1.22.0-t14.0; dari 1.22.0-t14.0 **tidak perlu**). T15.0 (bagian 6zi di `PANDUAN.md`): **latihan materi otomatis**. Menu baru **Latihan Materi** (Admin kelola, Guru lihat): paket latihan tiap materi terbit dan diperbarui sendiri dari soal paket Try Out yang diterbitkan, tanpa tombol Bangun paket atau Terbitkan; tiap sesi 20 soal acak dengan waktu 3 menit per soal; koreksi di paket asal ikut mengubah latihan, dan sebaliknya (dengan konfirmasi). Juga: panel materi dan panel siswa di **Capaian Materi** punya scroll sendiri-sendiri. Isi sebelumnya, T14.0 (bagian 6zh di `PANDUAN.md`): **latihan per materi**. Setiap materi punya satu paket "Latihan: <nama materi>" berisi salinan soal bertanda materi itu dari semua paket yang sudah Terbit; Admin membangunnya dari menu **Materi Soal**, siswa memulainya dari tombol **Latihan** di **Materi Saya**. Isi sebelumnya: T13.0 (bagian 6zg di `PANDUAN.md`): **laporan ketercapaian per materi**. Menu **Capaian Materi** untuk Admin dan Guru (persen kelas per materi, sebaran siswa, siswa terlemah, dan capaian tiap siswa) dan menu **Materi Saya** untuk siswa (materi diurutkan dari yang paling perlu dipelajari). Isi sebelumnya: (T12.0) skema data **17**: dua kolom baru, `materi` dan `materi_status`, di tabel Soal, dan satu tabel baru, `MateriSoal` (74 materi baku); **`pasangAwal` wajib dijalankan sekali** dari versi mana pun yang lebih lama. T12.0 (bagian 6zf): **setiap soal bisa ditandai materinya** (IPA, Matematika, Bahasa Indonesia), lengkap dengan menu **Materi Soal** untuk Admin dan Guru: daftar materi (Admin mengelola), pilihan materi di editor soal dan impor .txt, serta ekspor/impor pemetaan untuk soal yang sudah diunggah. Laporan ketercapaian per materi dan latihan per materi belum ada (tahap berikutnya). Isi sebelumnya: (T11.0) **skema data 16**: satu kolom baru, `label_bs`, di tabel Soal; **`pasangAwal` wajib dijalankan sekali** dari versi mana pun yang lebih lama. T11.0 (bagian 6ze): **soal Benar–Salah boleh memakai pasangan pilihan lain** (Sesuai/Tidak sesuai, Setuju/Tidak setuju, Sebelum/Sesudah, Ya/Tidak, Fakta/Opini, atau ketik sendiri), per soal; jawaban tersimpan tetap sama (kiri = Benar, kanan = Salah), dan impor .txt membaca baris `label:`. Isi sebelumnya: **skema data 15**; T10.3 tidak mengubah skema dan `pasangAwal` tidak perlu. T10.3 (bagian 6zd): **tombol "Pasang aplikasi" kini memasang lewat Chrome (aplikasi web/PWA), tanpa berkas APK; kunci `APK_URL` dihapus**. Isi sebelumnya: T10.2 tidak mengubah skema dan `pasangAwal` tidak perlu. T10.2 (bagian 6zc): **ruang ujian di HP dirapikan** (kepala satu baris, status simpan jadi ikon, bilah bawah ramping, bacaan tanpa gulir ganda, gambar dibatasi tinggi dan bisa diperbesar); **tampilan desktop dan tablet tidak berubah**. Isi sebelumnya: T10.1 tidak mengubah skema: batas gambar Admin tanpa batas dan Guru 1500, serta tombol unduh aplikasi Android lewat `APK_URL` di `js/config.js`, bagian 6zb di `PANDUAN.md`. Skema 15: tabel baru `TargetNilai`; T10.0 menambah target nilai siswa dan unduh PDF perkembangan, bagian 6z di `PANDUAN.md`. Skema 14 sebelumnya: kolom baru `jumlah_paket` di tabel RingkasanPeringkat, ditambah `kunci_claude` di tabel Soal (skema 13) dan `sekolah` di tabel Akun (skema 12) bila Anda dari versi yang lebih lama; **`pasangAwal` wajib dijalankan sekali** dari versi mana pun yang lebih lama, langkah U3b). T7.7 menambah guru per sekolah, guru tamu, pilihan sekolah di Dasbor, dan menu Perkembangan Siswa dengan laporan PDF.
 
 > **Sudah memasang T6?** Lompat ke bagian **"Mulai di sini bila T6 sudah terpasang"** di bawah (langkah U1–U8). Bagian 0 dan A–H ditujukan untuk pemasangan pertama dari T5 dan tetap berlaku sebagai rujukan.
 
@@ -25,6 +25,8 @@ Panduan ini untuk Anda yang **belum pernah memakai Git/GitHub**. Anda tidak perl
 ---
 
 ## Mulai di sini bila T6.4 (atau yang lebih lama) sudah terpasang: perbarui ke T8.1 (± 20 menit)
+
+**Sudah memasang 1.23.0-t15.0?** Ke 1.24.0-t16.0 **hanya situs yang diganti**: `Kode.gs` tidak berubah (jadi tidak perlu ditempel ulang atau dibuat Versi baru), skema tetap 18, dan **`pasangAwal` tidak perlu**. Ekstrak ZIP situs ke folder situs yang sama (`js/config.js` Anda tidak ikut tertimpa karena tidak ada di dalam ZIP), lalu `git add .`, `git commit -m "Pembaruan 1.24"`, `git push`. Alamat `/exec` tetap menampilkan `1.23.0-t15.0`; itu benar.
 
 **Berlaku untuk semua versi di bawah:** ke 1.23.0-t15.0 skema data menjadi **18** (tabel baru `MateriSoal` dan `SumberLatihan`; kolom baru `materi` dan `materi_status` di tabel Soal; kolom baru `id_materi` dan `ambil_soal` di tabel Paket), jadi **`pasangAwal` wajib dijalankan sekali** (U3b) dari versi mana pun yang lebih lama dari 1.22.0-t14.0. Daftar kolom/tabel baru di tiap paragraf di bawah adalah yang ditambah oleh versi-versi lama; yang ditambah T12.0 dan T14.0 selalu ikut, dan `pasangAwal` mengerjakan semuanya sekaligus.
 
@@ -116,7 +118,7 @@ Folder situs lama Anda (tempat dulu `git init`) adalah yang tersambung ke GitHub
 Copy-Item -Path "$HOME\siap-tka-sd-situs\js\config.js" -Destination "$HOME\config-simpanan.js" -Force
 ```
 ```powershell
-Expand-Archive -Path "$HOME\Downloads\siap-tka-sd-situs-1.23.0-t15.0.zip" -DestinationPath "$HOME\siap-tka-sd-situs-baru" -Force
+Expand-Archive -Path "$HOME\Downloads\siap-tka-sd-situs-1.24.0-t16.0.zip" -DestinationPath "$HOME\siap-tka-sd-situs-baru" -Force
 ```
 ```powershell
 Copy-Item -Path "$HOME\siap-tka-sd-situs-baru\*" -Destination "$HOME\siap-tka-sd-situs" -Recurse -Force
@@ -130,7 +132,7 @@ Copy-Item -Path "$HOME\config-simpanan.js" -Destination "$HOME\siap-tka-sd-situs
 cp ~/siap-tka-sd-situs/js/config.js ~/config-simpanan.js
 ```
 ```bash
-mkdir -p ~/siap-tka-sd-situs-baru && unzip -q -o ~/Downloads/siap-tka-sd-situs-1.23.0-t15.0.zip -d ~/siap-tka-sd-situs-baru
+mkdir -p ~/siap-tka-sd-situs-baru && unzip -q -o ~/Downloads/siap-tka-sd-situs-1.24.0-t16.0.zip -d ~/siap-tka-sd-situs-baru
 ```
 ```bash
 cp -R ~/siap-tka-sd-situs-baru/. ~/siap-tka-sd-situs/
@@ -213,7 +215,7 @@ Dua kolom baru di tabel **Soal** boleh dibiarkan: kode T6.4 tidak memakainya. **
 |---|---|
 | `Kode.gs` | Ditempel ke editor Apps Script (bagian A). Berkas terpisah, **bukan** di dalam ZIP. |
 | `appsscript.json` | Ditempel ke manifes proyek Apps Script (bagian A). **Bukan** di dalam ZIP. |
-| `siap-tka-sd-situs-1.23.0-t15.0.zip` | Seluruh isi situs untuk GitHub (bagian B atau U5), **kecuali `js/config.js`** (yang Anda buat sendiri di B6 untuk pemasangan pertama dan tidak berubah sesudahnya). Tidak ada berkas `.gs` di dalamnya. |
+| `siap-tka-sd-situs-1.24.0-t16.0.zip` | Seluruh isi situs untuk GitHub (bagian B atau U5), **kecuali `js/config.js`** (yang Anda buat sendiri di B6 untuk pemasangan pertama dan tidak berubah sesudahnya). Tidak ada berkas `.gs` di dalamnya. |
 | `siap-tka-sd-uji-beban-1.6.1-t6.1.zip` (tidak berubah di T7.0) | Alat uji beban (dijalankan di komputer; `README.md` di dalamnya). Tidak dipasang ke Apps Script atau GitHub. |
 | `PANDUAN-MIGRASI-GITHUB.md` | Panduan ini (salinannya juga ada di dalam ZIP, bernama `PANDUAN-INSTALASI.md`). |
 
@@ -390,7 +392,7 @@ Harus muncul: nama dan email yang baru Anda ketik, masing-masing satu baris.
 
 **[Windows] Cara 1: dengan perintah** (bila ZIP ada di folder Downloads dan Windows Anda tidak memakai OneDrive untuk Downloads). Dua kotak, satu per satu.
 ```powershell
-Expand-Archive -Path "$HOME\Downloads\siap-tka-sd-situs-1.23.0-t15.0.zip" -DestinationPath "$HOME\siap-tka-sd-situs" -Force
+Expand-Archive -Path "$HOME\Downloads\siap-tka-sd-situs-1.24.0-t16.0.zip" -DestinationPath "$HOME\siap-tka-sd-situs" -Force
 ```
 ```powershell
 cd "$HOME\siap-tka-sd-situs"
@@ -403,7 +405,7 @@ cd "$HOME\siap-tka-sd-situs"
 
 **[Mac / Linux] Cara 1: dengan perintah** (bila ZIP ada di `Downloads`). Satu kotak.
 ```bash
-mkdir -p ~/siap-tka-sd-situs && unzip -q -o ~/Downloads/siap-tka-sd-situs-1.23.0-t15.0.zip -d ~/siap-tka-sd-situs && cd ~/siap-tka-sd-situs
+mkdir -p ~/siap-tka-sd-situs && unzip -q -o ~/Downloads/siap-tka-sd-situs-1.24.0-t16.0.zip -d ~/siap-tka-sd-situs && cd ~/siap-tka-sd-situs
 ```
 Tidak ada keluaran bila berhasil.
 
@@ -500,7 +502,7 @@ find . -name "*.gs" -o -name "appsscript.json"
 | Yang Anda lihat | Artinya | Perbaikan |
 |---|---|---|
 | `index.html`, `css`, `js` terlihat | Benar | Lanjut ke B8 |
-| Yang terlihat justru satu folder lain (mis. `siap-tka-sd-situs-1.23.0-t15.0`) | Satu tingkat terlalu tinggi | `cd` masuk ke folder itu, ulangi B7 |
+| Yang terlihat justru satu folder lain (mis. `siap-tka-sd-situs-1.24.0-t16.0`) | Satu tingkat terlalu tinggi | `cd` masuk ke folder itu, ulangi B7 |
 | `index.html` tidak ada sama sekali | Salah folder, atau ekstraksi gagal | Ulangi B5 |
 | Berkas `.gs` atau `appsscript.json` muncul | Bukan milik frontend | Pindahkan keluar dari folder ini |
 

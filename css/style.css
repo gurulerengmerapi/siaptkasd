@@ -2097,3 +2097,16 @@ button.cpm-baris:hover { border-color: var(--border-strong); }
 .ltm-lain summary { cursor: pointer; color: var(--text-muted); padding: .375rem 0; }
 .cpm-latih { margin-left: auto; }
 #ltm-isi { margin-top: .75rem; }
+
+/* ── T16.0: Capaian Materi lebih ringkas di atas (daftar materi dapat tempat lebih banyak) dan pilih siswa ── */
+.cpm-saring { margin: 0 0 .75rem; }
+.cpm-atas { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: flex-start; margin: 0 0 .75rem; }
+.cpm-atas-teks { flex: 1 1 24rem; min-width: 0; }
+.cpm-atas .cpm-ringkas { margin: 0; padding: .5rem .75rem; }
+.cpm-arti { margin-top: .375rem; font-size: .875rem; }
+.cpm-arti summary { cursor: pointer; color: var(--text-muted); }
+.cpm-arti p { margin: .25rem 0 0; }
+.cpm-pilih { flex: 0 1 22rem; min-width: min(100%, 14rem); }
+.cpm-pilih .label-semu { display: block; font-weight: 600; font-size: .875rem; margin-bottom: .25rem; }
+.peringatan-ringkas { padding: .5rem .75rem; margin: 0 0 .75rem; font-size: .875rem; }
+.peringatan-ringkas p + p { margin-top: .125rem; }

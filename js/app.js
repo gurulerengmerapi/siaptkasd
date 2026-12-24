@@ -1723,6 +1723,73 @@ document.addEventListener('keydown', function (e) {
 
 function samaParams(a, b) { try { return JSON.stringify(a || {}) === JSON.stringify(b || {}); } catch (e) { return false; } }
 
+// ── Alamat halaman (T16.0): #/nama[/nilai][?kunci=nilai] supaya Kembali/Maju peramban dan refresh bekerja ──
+const ALAMAT_UTAMA = { ujian: 'id', hasil: 'id', 'paket-edit': 'id', katalog: 'mapel', token: 'kode', percobaan: 'id_paket', 'materi-saya': 'mapel', 'capaian-materi': 'mapel', 'latihan-materi': 'mapel', 'materi-soal': 'mapel' };
+/** Halaman bersifat sementara (ujian berjalan, langkah wajib, hasil kode ujian): nilainya tidak ditulis ke alamat dan tidak dipulihkan dari alamat. */
+const ALAMAT_SEMENTARA = { ujian: 1, 'hasil-token': 1, wajib: 1, token: 1 };
+const ALAMAT_ABAI = { buat: 1, untuk: 1 };
+function alamatDari(nama, p) {
+  if (nama === 'beranda') return '';
+  let a = '#/' + nama;
+  if (ALAMAT_SEMENTARA[nama]) return a;
+  const utama = ALAMAT_UTAMA[nama], q = [];
+  Object.keys(p || {}).forEach(function (k) {
+    const v = p[k];
+    if (v === undefined || v === null || v === '' || v === false || typeof v === 'object' || ALAMAT_ABAI[k]) return;
+    const t = k === 'mapel' ? String(v).toLowerCase() : String(v);
+    if (k === utama) a += '/' + encodeURIComponent(t); else q.push(encodeURIComponent(k) + '=' + encodeURIComponent(t));
+  });
+  return q.length ? a + '?' + q.join('&') : a;
+}
+function bacaAlamat() {
+  const m = /^#\/([a-z-]+)(?:\/([^?]*))?(?:\?(.*))?$/.exec(window.location.hash || '');
+  if (!m || !Object.prototype.hasOwnProperty.call(HALAMAN, m[1])) return null;
+  const nama = m[1], p = {};
+  try {
+    if (m[2] && ALAMAT_UTAMA[nama]) p[ALAMAT_UTAMA[nama]] = decodeURIComponent(m[2]);
+    if (m[3]) m[3].split('&').forEach(function (kv) {
+      const i = kv.indexOf('='), k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i));
+      if (k && !ALAMAT_ABAI[k] && k.length < 40) p[k] = decodeURIComponent(i < 0 ? '' : kv.slice(i + 1)).slice(0, 120);
+    });
+  } catch (e) { return null; }
+  if (p.mapel !== undefined) { p.mapel = String(p.mapel).toUpperCase(); if (!MAPEL[p.mapel]) delete p.mapel; }
+  return { nama: nama, params: p };
+}
+/** Halaman yang boleh dibuka dari alamat saat aplikasi dimuat: tamu hanya Masuk; yang sudah masuk, halaman biasa (bukan yang sementara). */
+function awalDariAlamat(sudahMasuk) {
+  const a = bacaAlamat();
+  if (!a || ALAMAT_SEMENTARA[a.nama]) return null;
+  if (!sudahMasuk) return a.nama === 'masuk' ? a : null;
+  return HALAMAN[a.nama].publik ? null : a;
+}
+function tulisAlamat(nama, p, lamaNama, lamaParams, dariAlamat) {
+  if (!window.history || !window.history.pushState) return;
+  const baru = alamatDari(nama, p);
+  if (baru === (window.location.hash || '')) return;
+  const ganti = dariAlamat || !lamaNama || (lamaNama === nama && samaParams(lamaParams, p));
+  try { window.history[ganti ? 'replaceState' : 'pushState']({ r: S.riwayat.slice(-12) }, '', window.location.pathname + window.location.search + baru); } catch (e) {   }
+}
+/** Perbarui alamat saat pilihan di dalam halaman berubah (mata pelajaran, materi, dst.) tanpa menambah riwayat. */
+function setAlamatParam(nama, p) {
+  if (S.halaman !== nama) return;
+  S.params = p;
+  try { window.history.replaceState({ r: S.riwayat.slice(-12) }, '', window.location.pathname + window.location.search + alamatDari(nama, p)); } catch (e) {   }
+}
+window.addEventListener('popstate', function (e) {
+  if (!S.halaman) return;
+  if (S.halaman === 'ujian') {
+    // Jangan keluar dari ujian lewat tombol Kembali peramban: kembalikan alamat dan beri tahu.
+    try { window.history.pushState({ r: S.riwayat.slice(-12) }, '', window.location.pathname + window.location.search + alamatDari('ujian', S.params)); } catch (x) {   }
+    toast('Untuk keluar dari ujian, pakai tombol di halaman ujian.');
+    return;
+  }
+  const a = bacaAlamat();
+  if (!a && window.location.hash && window.location.hash !== '#') return;   // jangkar biasa (mis. #isi), bukan halaman
+  S.riwayat = (e.state && Array.isArray(e.state.r)) ? e.state.r.slice() : [];
+  if (a && !ALAMAT_SEMENTARA[a.nama]) navigateTo(a.nama, a.params, { tanpaRiwayat: true, dariAlamat: true });
+  else navigateTo(layarAwal(), {}, { tanpaRiwayat: true, dariAlamat: true });
+});
+
 function navigateTo(nama, params, opsi) {
   const o = opsi || {};
   let def = HALAMAN[nama];
@@ -1746,7 +1813,9 @@ function navigateTo(nama, params, opsi) {
     S.riwayat.push({ nama: S.halaman, params: S.params });
     if (S.riwayat.length > 30) S.riwayat.shift();
   }
+  const lamaNama = S.halaman, lamaParams = S.params;
   S.halaman = nama; S.params = p;
+  if (!o.senyap) tulisAlamat(nama, p, lamaNama, lamaParams, !!o.dariAlamat);
   const id = ++S.navId;
   if (!o.senyap) {
     bersihkanLayarUjian();
@@ -12936,7 +13005,9 @@ function renderMateriSoal(p, c) {
     mtrSt.cakupan = hasil[0].mapel || [];
     mtrSt.semua = hasil[1].materi || [];
     mtrSt.paket = hasil[2] || [];
+    if (p && p.mapel && MAPEL[p.mapel]) mtrSt.lihat = p.mapel;
     if (!mtrSt.lihat || MAPEL_URUT.indexOf(mtrSt.lihat) < 0) mtrSt.lihat = 'IPA';
+    setAlamatParam('materi-soal', { mapel: mtrSt.lihat });
     pasang(el('#mtr-isi'), h`${mtrHtmlCakupan()}${mtrHtmlPemetaan()}<section class="kartu jarak-bawah" aria-labelledby="h-mtr-daftar" data-uji="mtr-daftar-kartu"><div class="kartu-judul"><span class="ikon-bulat">${ikon('target')}</span><h3 id="h-mtr-daftar">Daftar materi</h3></div>
       <div id="mtr-daftar">${mtrHtmlDaftar()}</div></section>`);
   }).catch(function (e) { if (c.ok()) tampilkanGalatMuat(c.wadah, e, true); });
@@ -13140,6 +13211,7 @@ function mtrMuatDaftar() {
 MASUKAN['mtr-lihat'] = function (r) {
   if (!r.checked) return;
   mtrSt.lihat = r.value;
+  setAlamatParam('materi-soal', { mapel: mtrSt.lihat });
   const w = el('#mtr-daftar'); if (w) pasang(w, mtrHtmlDaftar());
   const lagi = el('input[name="mtr-lihat"]:checked'); if (lagi) lagi.focus();
 };
@@ -13197,19 +13269,18 @@ const ltSt = { data: null, mapel: 'IPA' };
 const LT_BIDANG = { jenis: 'Jenis soal', stimulus: 'Bahan soal', pertanyaan: 'Pertanyaan', opsi: 'Opsi', kunci: 'Kunci jawaban', pembahasan: 'Pembahasan', label_bs: 'Label Benar/Salah' };
 function ltBarisHtml(r, admin) {
   const p = r.paket;
-  const info = p
-    ? h`${lencanaStatus(p.status)} <span>${formatAngka(p.jumlahSoal)} soal · ${formatAngka(p.perSesi)} per sesi · ${formatAngka(p.durasiMenit)} menit${p.jumlahPercobaan ? ' · ' + formatAngka(p.jumlahPercobaan) + ' percobaan' : ''}</span>`
-    : h`<span class="teks-redam">Paket latihan dibuat saat sinkron berikutnya</span>`;
   const tunggu = [];
   if (r.kandidatBaru > 0) tunggu.push(h`<span class="lencana lencana-info" data-uji="lt-baru">${formatAngka(r.kandidatBaru)} soal baru menunggu</span>`);
   if (p && p.selisih > 0) tunggu.push(h`<span class="lencana lencana-info" data-uji="lt-selisih">${formatAngka(p.selisih)} soal berbeda dari asalnya</span>`);
   if (r.takLengkap > 0) tunggu.push(h`<span class="teks-redam" data-uji="lt-tak-lengkap">${formatAngka(r.takLengkap)} soal belum lengkap tidak diambil</span>`);
-  const aksi = h`<div class="ltm-aksi">
-      ${admin && (r.kandidatBaru > 0 || (p && p.selisih > 0)) ? h`<button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="lt-sinkron" data-kode="${r.kode}" data-uji="lt-sinkron-satu">${ikon('refresh')}<span>Sinkronkan</span></button>` : ''}
-      ${p ? h`<button type="button" class="tombol tombol-kecil tombol-garis" data-aksi="lt-kelola" data-id="${p.id}" data-uji="lt-kelola">${ikon(admin ? 'edit' : 'eye')}<span>${admin ? 'Kelola' : 'Lihat'}</span></button>` : ''}
-    </div>`;
-  return h`<li class="ltm-baris" data-uji="lt-materi" data-kode="${r.kode}"><div class="ltm-judul"><strong>${r.nama}</strong> <span class="teks-redam">${r.kode}</span></div>
-    <div class="ltm-info">${info}</div><div class="ltm-info">${tunggu}</div>${aksi}</li>`;
+  return h`<article class="kartu kartu-paket-staf" data-uji="lt-materi" data-kode="${r.kode}">
+    <div class="paket-staf-kepala"><h3>${r.nama}</h3>${p ? lencanaStatus(p.status) : h`<span class="lencana lencana-info">Belum ada paket</span>`}</div>
+    <div class="paket-staf-meta"><span class="lencana lencana-primer">Latihan Materi</span><span class="teks-redam">${r.kode}</span>${p ? h`<span aria-hidden="true">·</span><span>${formatAngka(p.jumlahSoal)} soal</span><span aria-hidden="true">·</span><span>${formatAngka(p.perSesi)} per sesi</span><span aria-hidden="true">·</span><span>${formatAngka(p.durasiMenit)} menit</span>${p.jumlahPercobaan ? h`<span aria-hidden="true">·</span><span>${formatAngka(p.jumlahPercobaan)} percobaan</span>` : ''}` : h`<span class="teks-redam">dibuat saat sinkron berikutnya</span>`}</div>
+    ${tunggu.length ? h`<div class="paket-staf-meta">${tunggu}</div>` : ''}
+    <div class="paket-staf-aksi">
+      ${p ? h`<button type="button" class="tombol${admin ? '' : ' tombol-garis'}" data-aksi="lt-kelola" data-id="${p.id}" data-uji="lt-kelola">${ikon(admin ? 'edit' : 'eye')}<span>${admin ? 'Kelola soal' : 'Lihat soal'}</span></button>` : ''}
+      ${admin && (r.kandidatBaru > 0 || (p && p.selisih > 0)) ? h`<button type="button" class="tombol tombol-diam" data-aksi="lt-sinkron" data-kode="${r.kode}" data-uji="lt-sinkron-satu">${ikon('refresh')}<span>Sinkronkan</span></button>` : ''}
+    </div></article>`;
 }
 function ltHtmlIsi() {
   const d = ltSt.data;
@@ -13234,12 +13305,14 @@ function ltHtmlIsi() {
       <span class="teks-redam" data-uji="lt-menunggu">${menunggu > 0 ? formatAngka(menunggu) + ' soal menunggu sinkron (biasanya otomatis saat paket diterbitkan).' : 'Semua latihan sudah sinkron.'}</span></div>` : ''}
     <div class="segmen jarak-bawah" role="radiogroup" aria-label="Mata pelajaran latihan">${MAPEL_URUT.map(function (k) { return h`<label>${ikon('check')}<input type="radio" name="lt-lihat" value="${k}" data-masuk="lt-lihat" data-uji="lt-lihat-${k}"${k === ltSt.mapel ? mentah(' checked') : ''}><span>${MAPEL[k]}</span></label>`; })}</div>
     ${kelompok.length ? kelompok.map(function (g) {
-      return h`<section class="kartu jarak-bawah" data-uji="lt-kelompok"><div class="kartu-judul"><span class="ikon-bulat">${ikon('book-open')}</span><h3>${g.nama}</h3></div><ul class="ltm-daftar" data-uji="lt-daftar">${g.baris.map(function (r) { return ltBarisHtml(r, admin); })}</ul></section>`;
+      return h`<section class="jarak-bawah" data-uji="lt-kelompok" aria-label="${g.nama}"><div class="mapel-judul"><span class="ikon-bulat">${ikon(IKON_MAPEL[ltSt.mapel] || 'book-open')}</span><h3>${g.nama}</h3></div><div class="kisi" data-uji="lt-daftar">${g.baris.map(function (r) { return ltBarisHtml(r, admin); })}</div></section>`;
     }) : h`<div class="kosong kosong-kecil" data-uji="lt-kosong"><p>Belum ada soal bertanda materi di paket yang sudah Terbit untuk mata pelajaran ini.</p></div>`}
     ${kosong.length ? h`<details class="ltm-lain" data-uji="lt-lain"><summary>${formatAngka(kosong.length)} materi belum ada soalnya</summary><ul class="cpm-nama-saja">${kosong.map(function (r) { return h`<li>${r.nama} <span class="teks-redam">${r.kode}</span></li>`; })}</ul></details>` : ''}`;
 }
 function ltSegarkan() { const w = el('#lt-isi'); if (w) pasang(w, ltHtmlIsi()); }
 function renderLatihanMateri(p, c) {
+  if (p && p.mapel && MAPEL[p.mapel]) ltSt.mapel = p.mapel;
+  setAlamatParam('latihan-materi', { mapel: ltSt.mapel });
   pasang(c.wadah, h`
     ${kepalaHalaman('Latihan Materi', 'Paket latihan tiap materi, terkumpul otomatis dari soal paket Try Out. Dipisah dari Paket Soal agar tidak tercampur.')}
     <div id="lt-isi" aria-live="polite"><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat latihan materi…</span></div></div>`);
@@ -13253,6 +13326,7 @@ function renderLatihanMateri(p, c) {
 MASUKAN['lt-lihat'] = function (r) {
   if (!r.checked) return;
   ltSt.mapel = r.value;
+  setAlamatParam('latihan-materi', { mapel: ltSt.mapel });
   ltSegarkan();
   const lagi = el('input[name="lt-lihat"]:checked'); if (lagi) lagi.focus();
 };
@@ -14019,7 +14093,8 @@ function mulai() {
   if (!adaSesi && pulihkanSnapshot() && !S.info.belumDipasang) {
     sebelum = Object.assign({}, S.info);
     daftarkanTerbang('beranda.publik', {}, janji, function (b) { return b.beranda; });
-    navigateTo('beranda', {}, { tanpaRiwayat: true });
+    const aw0 = awalDariAlamat(false);
+    navigateTo(aw0 ? aw0.nama : 'beranda', aw0 ? aw0.params : {}, { tanpaRiwayat: true });
   } else if (!el('#akar .pemuat-rangka') && !el('#akar .pemuat')) {
     pasang(el('#akar'), h`<div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat aplikasi…</span></div>`);
   }
@@ -14046,7 +14121,7 @@ function mulai() {
   function lanjut() {
     selesaiPetunjuk();
     simpanSnapshot();
-    if (sebelum) segarkanTamu(); else navigateTo(layarAwal(), {}, { tanpaRiwayat: true });
+    if (sebelum) segarkanTamu(); else { const aw = awalDariAlamat(!!S.pengguna); navigateTo(aw ? aw.nama : layarAwal(), aw ? aw.params : {}, { tanpaRiwayat: true }); }
   }
 
   janji.then(function (b) {
@@ -14071,7 +14146,7 @@ const CPM_LABEL = {
   perlu: { teks: 'Perlu belajar', kelas: 'lencana-bahaya', ikon: 'alert-circle' },
   belum: { teks: 'Data belum cukup', kelas: 'lencana-info', ikon: 'clock' }
 };
-const cpmSt = { mapel: 'MAT', sekolah: '', kelas: '', paket: '', urut: 'daftar', data: null, opsiSiap: false, materi: '', siswa: '', seq: 0, seqSiswa: 0 };
+const cpmSt = { mapel: 'MAT', sekolah: '', kelas: '', paket: '', urut: 'daftar', data: null, opsiSiap: false, materi: '', siswa: '', lihatSiswa: '', pulih: null, seq: 0, seqSiswa: 0 };
 
 function cpmPersen(p) { return p === null || p === undefined ? '—' : (p % 1 === 0 ? formatAngka(p, 0) : formatAngka(p, 1)) + '%'; }
 function cpmLebar(p) { return p === null || p === undefined ? 0 : Math.max(0, Math.min(100, Math.round(p))); }
@@ -14092,6 +14167,9 @@ function cpmPesanKaki(r, sendiri) {
 // ── Guru: per kelas ──────────────────────────────────────
 
 function renderCapaianMateri(p, c) {
+  if (p && p.mapel && MAPEL[p.mapel]) cpmSt.mapel = p.mapel;
+  cpmSt.pulih = p && (p.materi || p.siswa) ? { materi: String(p.materi || ''), siswa: String(p.siswa || '') } : null;
+  cpmSt.lihatSiswa = '';
   cpmSt.sekolah = ''; cpmSt.kelas = ''; cpmSt.paket = ''; cpmSt.urut = 'daftar'; cpmSt.data = null; cpmSt.opsiSiap = false; cpmSt.materi = ''; cpmSt.siswa = '';
   const terkunci = S.pengguna.peran === PERAN.GURU && !S.pengguna.guruTamu;
   pasang(c.wadah, h`
@@ -14105,8 +14183,11 @@ function renderCapaianMateri(p, c) {
     </div>
     <div id="cpm-isi" aria-live="polite" data-uji="cpm-isi"><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Menghitung capaian…</span></div></div>`);
   fokusJudul();
+  cpmAlamat();
   cpmMuatKelas(c);
 }
+/** Alamat halaman mengikuti mata pelajaran, materi, dan siswa yang dipilih (refresh dan Kembali tetap di tempat yang sama). */
+function cpmAlamat() { setAlamatParam('capaian-materi', { mapel: cpmSt.mapel, materi: cpmSt.materi || undefined, siswa: cpmSt.lihatSiswa || undefined }); }
 
 function cpmIsiOpsi(id, daftar, nilai, nama) {
   const sel = el('#' + id); if (!sel) return;
@@ -14128,10 +14209,18 @@ function cpmMuatKelas(c) {
   if (kotak) pasang(kotak, h`<div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Menghitung capaian…</span></div>`);
   return panggil('capaian.kelas', { mapel: cpmSt.mapel, sekolah: cpmSt.sekolah, kelas: cpmSt.kelas, id_paket: cpmSt.paket }, { ulang: true }).then(function (d) {
     if (seq !== cpmSt.seq || (c && !c.ok()) || !el('#cpm-isi')) return;
-    cpmSt.data = d; cpmSt.materi = ''; cpmSt.siswa = '';
+    cpmSt.data = d; cpmSt.materi = ''; cpmSt.siswa = ''; cpmSt.lihatSiswa = '';
     if (!cpmSt.opsiSiap) { cpmSt.opsiSiap = true; cpmIsiOpsi('cpm-sekolah', d.opsi.sekolah, cpmSt.sekolah); cpmIsiOpsi('cpm-kelas', d.opsi.kelas, cpmSt.kelas); }
     cpmIsiOpsi('cpm-paket', d.opsi.paket, cpmSt.paket, true);
     cpmGambarKelas();
+    const pulih = cpmSt.pulih; cpmSt.pulih = null;
+    if (pulih && pulih.siswa && d.matriks && d.matriks.some(function (x) { return x.id === pulih.siswa; })) {
+      const ps = el('#cpm-pilih-siswa'); if (ps) ps.value = pulih.siswa;
+      cpmTampilSiswa(pulih.siswa, true);
+    } else if (pulih && pulih.materi && d.materi.some(function (x) { return x.kode === pulih.materi; })) {
+      AKSI['cpm-materi']({ getAttribute: function (k) { return k === 'data-kode' ? pulih.materi : null; } });
+    }
+    cpmAlamat();
   }).catch(function (e) {
     if (seq !== cpmSt.seq || (c && !c.ok())) return;
     tampilkanGalatMuat(el('#cpm-isi'), e, true);
@@ -14143,6 +14232,7 @@ MASUKAN['cpm-saring'] = function (sel) {
   if (!mp || !sk || !kl || !pk) return;
   if (sel === mp && mp.value !== cpmSt.mapel) pk.value = '';
   cpmSt.mapel = mp.value; cpmSt.sekolah = sk.value; cpmSt.kelas = kl.value; cpmSt.paket = pk.value;
+  cpmAlamat();
   cpmMuatKelas();
 };
 MASUKAN['cpm-urut'] = function (sel) { cpmSt.urut = sel.value === 'lemah' ? 'lemah' : 'daftar'; if (cpmSt.data) cpmGambarDaftarMateri(); };
@@ -14162,32 +14252,59 @@ function cpmBarisMateri(m) {
   return h`<li><button type="button" class="cpm-baris cpm-${m.label}" data-aksi="cpm-materi" data-kode="${m.kode}"${m.kode === cpmSt.materi ? mentah(' aria-current="true"') : ''} data-uji="cpm-materi" aria-label="${m.nama}: ${m.persen === null ? 'data belum cukup' : cpmPersen(m.persen)}, ${CPM_LABEL[m.label].teks}">${isi}</button></li>`;
 }
 
+function cpmHtmlPilihSiswa(d) {
+  if (d.matriks === null) return h`<div class="isian cpm-pilih" data-uji="cpm-pilih-info"><span class="label">Lihat siswa</span><p class="bantu tanpa-margin">Siswa terlalu banyak. Persempit dengan sekolah atau kelas.</p></div>`;
+  const kel = [], per = {};
+  d.matriks.forEach(function (x) { const k = x.kelas || 'Tanpa kelas'; if (!per[k]) { per[k] = []; kel.push(k); } per[k].push(x); });
+  kel.sort(function (x, y) { return x < y ? -1 : (x > y ? 1 : 0); });
+  return h`<div class="isian cpm-pilih"><label for="cpm-pilih-siswa">Lihat capaian siswa</label>
+    <select class="kontrol" id="cpm-pilih-siswa" data-masuk="cpm-pilih-siswa" data-uji="cpm-pilih-siswa"><option value="">Pilih siswa (${formatAngka(d.matriks.length)} siswa berdata)…</option>${kel.map(function (k) {
+      return h`<optgroup label="${k}">${per[k].map(function (x) { return h`<option value="${x.id}">${x.nama}</option>`; })}</optgroup>`;
+    })}</select></div>`;
+}
+
 function cpmGambarKelas() {
   const d = cpmSt.data, kotak = el('#cpm-isi'); if (!kotak) return;
   const r = d.ringkas, a = d.aturan;
   const kaki = cpmPesanKaki(r, false);
   pasang(kotak, h`
-    <p class="cpm-ringkas mtr-ringkas" data-uji="cpm-ringkas"><strong>${formatAngka(r.siswaBerdata)}</strong> dari ${formatAngka(r.siswaTerdaftar)} siswa sudah punya data · ${formatAngka(r.percobaan)} pengerjaan · ${formatAngka(r.soalBermateri)} soal bermateri dihitung.
-      <br><span class="teks-redam">Baik ${formatAngka(a.ambangBaik)}% ke atas · Cukup ${formatAngka(a.ambangCukup)}–${formatAngka(a.ambangBaik - 1)}% · Perlu belajar di bawah ${formatAngka(a.ambangCukup)}%. Persen siswa baru tampil bila ia sudah mengerjakan minimal ${formatAngka(a.minSoal)} soal pada materi itu.</span></p>
-    ${kaki.length ? h`<div class="peringatan" role="status" data-uji="cpm-kaki">${ikon('info')}<div>${kaki.map(function (t) { return h`<p>${t}</p>`; })}</div></div>` : ''}
+    <div class="cpm-atas">
+      <div class="cpm-atas-teks">
+        <p class="cpm-ringkas mtr-ringkas" data-uji="cpm-ringkas"><strong>${formatAngka(r.siswaBerdata)}</strong> dari ${formatAngka(r.siswaTerdaftar)} siswa sudah punya data · ${formatAngka(r.percobaan)} pengerjaan · ${formatAngka(r.soalBermateri)} soal bermateri dihitung.</p>
+        <details class="cpm-arti" data-uji="cpm-arti"><summary>Arti label dan batas persen</summary><p class="teks-redam">Baik ${formatAngka(a.ambangBaik)}% ke atas · Cukup ${formatAngka(a.ambangCukup)}–${formatAngka(a.ambangBaik - 1)}% · Perlu belajar di bawah ${formatAngka(a.ambangCukup)}%. Persen siswa baru tampil bila ia sudah mengerjakan minimal ${formatAngka(a.minSoal)} soal pada materi itu.</p></details>
+      </div>
+      ${r.siswaBerdata > 0 ? cpmHtmlPilihSiswa(d) : ''}
+    </div>
+    ${kaki.length ? h`<div class="peringatan peringatan-ringkas" role="status" data-uji="cpm-kaki">${ikon('info')}<div>${kaki.map(function (t) { return h`<p>${t}</p>`; })}</div></div>` : ''}
     ${r.siswaBerdata === 0 ? h`<div class="kosong" data-uji="cpm-kosong"><span class="ikon-bulat">${ikon('bar-chart')}</span><h3>Belum ada data capaian</h3><p>Data muncul setelah siswa menyelesaikan paket Try Out Utama ${MAPEL[d.mapel]} yang soal-soalnya sudah ditandai materi. Tandai soal lewat menu Materi Soal.</p></div>` : h`
     <div class="cpm-kisi">
       <section aria-labelledby="cpm-daftar-j"><h3 class="judul-bagian" id="cpm-daftar-j">Materi ${MAPEL[d.mapel]}</h3><div id="cpm-daftar" data-uji="cpm-daftar"></div></section>
-      <section aria-labelledby="cpm-detail-j" id="cpm-detail" data-uji="cpm-detail"><h3 class="judul-bagian" id="cpm-detail-j">Rincian materi</h3>
-        <div class="kosong kosong-kecil"><p>Pilih sebuah materi untuk melihat sebaran dan siswa yang perlu dibantu.</p></div></section>
+      <section aria-labelledby="cpm-detail-j" id="cpm-detail" data-uji="cpm-detail">${cpmHtmlKosongDetail()}</section>
     </div>`}`);
   if (r.siswaBerdata > 0) cpmGambarDaftarMateri();
   cpmUkurKisi();
 }
+function cpmHtmlKosongDetail() {
+  return h`<h3 class="judul-bagian" id="cpm-detail-j">Rincian</h3>
+    <div class="kosong kosong-kecil"><p>Pilih sebuah materi untuk melihat sebaran dan siswa yang perlu dibantu, atau pilih siswa untuk melihat capaiannya.</p></div>`;
+}
 
-/** Tinggi dua panel (materi di kiri, siswa di kanan) dibuat sama dengan sisa layar supaya masing-masing bisa digulir sendiri (desktop). */
+/** Tinggi dua panel (materi di kiri, siswa di kanan): memenuhi sisa layar dari posisi panel sekarang (layar lebar). Dihitung ulang saat layar digulir dan diubah ukurannya. */
 function cpmUkurKisi() {
   const k = el('.cpm-kisi'); if (!k) return;
   if (window.innerWidth < 1100) { k.style.removeProperty('--cpm-tinggi'); return; }
-  const atas = k.getBoundingClientRect().top + (window.pageYOffset || 0);
-  k.style.setProperty('--cpm-tinggi', Math.max(288, Math.round(window.innerHeight - atas - 24)) + 'px');
+  const sec = k.firstElementChild;
+  const lekat = sec ? (parseFloat(window.getComputedStyle(sec).top) || 76) : 76;
+  const puncak = Math.max(k.getBoundingClientRect().top, lekat);
+  k.style.setProperty('--cpm-tinggi', Math.max(288, Math.round(window.innerHeight - puncak - 16)) + 'px');
 }
-if (!window.__cpmUkurPasang) { window.__cpmUkurPasang = true; window.addEventListener('resize', function () { try { cpmUkurKisi(); } catch (e) { /* abaikan */ } }); }
+if (!window.__cpmUkurPasang) {
+  window.__cpmUkurPasang = true;
+  let rafId = 0;
+  const ukur = function () { if (rafId) return; rafId = window.requestAnimationFrame(function () { rafId = 0; try { cpmUkurKisi(); } catch (e) { /* abaikan */ } }); };
+  window.addEventListener('resize', ukur);
+  window.addEventListener('scroll', ukur, { passive: true });
+}
 
 function cpmGambarDaftarMateri() {
   const d = cpmSt.data, wadah = el('#cpm-daftar'); if (!wadah) return;
@@ -14203,9 +14320,37 @@ function cpmGambarDaftarMateri() {
   pasang(wadah, h`${kel.map(function (k) { return h`<h4 class="mtr-kelompok">${k}</h4><ul class="cpm-daftar">${per[k].map(cpmBarisMateri)}</ul>`; })}${kaki}`);
 }
 
+/** Capaian lengkap satu siswa (semua mata pelajaran) di panel rincian, dipilih dari daftar "Lihat capaian siswa". */
+function cpmTampilSiswa(id, dariAlamat) {
+  const wadah = el('#cpm-detail'); if (!wadah) return;
+  cpmSt.lihatSiswa = id; cpmSt.materi = ''; cpmSt.siswa = '';
+  semua('.cpm-baris[data-kode]').forEach(function (x) { x.removeAttribute('aria-current'); });
+  const seq = ++cpmSt.seqSiswa;
+  pasang(wadah, h`<h3 class="judul-bagian" id="cpm-detail-j">Capaian siswa</h3><div class="pemuat" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat capaian siswa…</span></div>`);
+  wadah.scrollTop = 0;
+  panggil('capaian.siswa', { id: id }, { ulang: true }).then(function (d) {
+    if (seq !== cpmSt.seqSiswa || !el('#cpm-detail')) return;
+    pasang(el('#cpm-detail'), h`<h3 class="judul-bagian" id="cpm-detail-j" tabindex="-1" data-uji="cpm-siswa-judul">${d.siswa.nama}</h3>
+      <p class="bantu">${[d.siswa.sekolah, d.siswa.kelas].filter(Boolean).join(' · ') || 'Sekolah belum diisi'} · semua mata pelajaran</p>
+      <div data-uji="cpm-siswa-lengkap">${cpmHtmlLapor(d, false)}</div>`);
+    try { const j = el('#cpm-detail-j'); if (j && !dariAlamat) { if (window.matchMedia && window.matchMedia('(max-width: 1099px)').matches && j.scrollIntoView) j.scrollIntoView(); j.focus({ preventScroll: true }); } } catch (e) { /* abaikan */ }
+  }).catch(function (e) { if (seq === cpmSt.seqSiswa && el('#cpm-detail')) tampilkanGalatMuat(el('#cpm-detail'), e, false); });
+}
+MASUKAN['cpm-pilih-siswa'] = function (sel) {
+  if (!sel.value) {
+    cpmSt.lihatSiswa = ''; cpmSt.seqSiswa++;
+    const w = el('#cpm-detail'); if (w) pasang(w, cpmHtmlKosongDetail());
+    cpmAlamat();
+    return;
+  }
+  cpmTampilSiswa(sel.value, false);
+  cpmAlamat();
+};
+
 AKSI['cpm-materi'] = function (b) {
   const kode = b.getAttribute('data-kode');
-  cpmSt.materi = kode; cpmSt.siswa = '';
+  cpmSt.materi = kode; cpmSt.siswa = ''; cpmSt.lihatSiswa = '';
+  const ps = el('#cpm-pilih-siswa'); if (ps) ps.value = '';
   semua('.cpm-baris[data-kode]').forEach(function (x) { if (x.getAttribute('data-kode') === kode) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
   const d = cpmSt.data, m = d.materi.filter(function (x) { return x.kode === kode; })[0];
   const wadah = el('#cpm-detail'); if (!m || !wadah) return;
@@ -14230,6 +14375,7 @@ AKSI['cpm-materi'] = function (b) {
     ${daftar}
     <div id="cpm-siswa" data-uji="cpm-siswa-detail" aria-live="polite"></div>`);
   wadah.scrollTop = 0;
+  cpmAlamat();
   try { const j = el('#cpm-detail-j'); if (j) { if (window.matchMedia && window.matchMedia('(max-width: 1099px)').matches && j.scrollIntoView) j.scrollIntoView(); j.focus({ preventScroll: true }); } } catch (e) { /* abaikan */ }
 };
 
@@ -14311,6 +14457,10 @@ function renderMateriSaya(p, c) {
         : h`<div class="peringatan peringatan-sukses" role="status" data-uji="cps-semua-baik">${ikon('check-circle')}<div><p>Semua materi yang sudah tercatat sudah bagus. Teruskan, dan coba paket Try Out berikutnya.</p></div></div>`) : ''}
       <p class="cpm-ringkas mtr-ringkas" data-uji="cps-aturan">Materi dihitung dari soal Try Out yang rincian jawabannya bisa kamu lihat. Persen tampil bila kamu sudah mengerjakan minimal ${formatAngka(a.minSoal)} soal pada materi itu. Baik: ${formatAngka(a.ambangBaik)}% ke atas · Cukup: ${formatAngka(a.ambangCukup)}–${formatAngka(a.ambangBaik - 1)}% · Perlu belajar: di bawah ${formatAngka(a.ambangCukup)}%.</p>
       ${cpmHtmlLapor(d, true)}${cpsHtmlLatihanLain(d)}`);
+    if (p && p.mapel) {
+      const tujuan = el('[data-uji="cpm-mapel-' + p.mapel + '"]');
+      if (tujuan && tujuan.scrollIntoView) { try { tujuan.scrollIntoView({ block: 'start' }); } catch (e) {   } }
+    }
   }).catch(function (e) { if (c.ok()) tampilkanGalatMuat(el('#cps-isi'), e, true); });
 }
 
